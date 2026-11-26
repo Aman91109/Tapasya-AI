@@ -9,8 +9,8 @@ const contactInfo = [
       </svg>
     ),
     label: 'Email',
-    value: 'hello@tapasya.ai',
-    href: 'mailto:hello@tapasya.ai',
+    value: 'tapasyaai01@gmail.com',
+    href: 'mailto:tapasyaai01@gmail.com',
   },
   {
     icon: (
@@ -46,17 +46,49 @@ const contactInfo = [
 ]
 
 export default function Contact() {
-  const ref    = useRef(null)
+  const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const [form, setForm] = useState({ name: '', school: '', email: '', phone: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading]     = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleChange  = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const handleSubmit = (e) => {
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  // OLD CODE (Bug: only simulated submission with setTimeout, never sent an email):
+  // const handleSubmit = (e) => {
+  //   e.preventDefault()
+  //   setLoading(true)
+  //   setTimeout(() => { setLoading(false); setSubmitted(true) }, 1200)
+  // }
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => { setLoading(false); setSubmitted(true) }, 1200)
+    setError('')
+    try {
+      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/tapasyaai01@gmail.com'
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          school: form.school,
+          email: form.email,
+          phone: form.phone || 'Not provided',
+          message: form.message || 'No message provided',
+          _subject: `New Partnership Inquiry: ${form.school} (${form.name})`,
+          _replyto: form.email,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send inquiry')
+      }
+      setSubmitted(true)
+    } catch (err) {
+      setError('Could not send your message. Please email tapasyaai01@gmail.com or contact us on WhatsApp.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -206,6 +238,7 @@ export default function Contact() {
                     className="water-input resize-none"
                   />
                 </div>
+                {error && <p className="text-rose-400 text-xs font-body">{error}</p>}
                 <button
                   type="submit"
                   disabled={loading}
