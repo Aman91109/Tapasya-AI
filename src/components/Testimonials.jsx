@@ -47,12 +47,12 @@ export default function Testimonials() {
                   className="w-10 h-10 mb-4"
                   fill="currentColor"
                   viewBox="0 0 32 32"
-                  style={{ color: 'rgba(139,92,246,0.35)' }}
+                  style={{ color: 'rgba(184,93,40,0.28)' }}
                 >
                   <path d="M10 8C6 8 3 11 3 15v9h9v-9H7c0-2.2 1.8-4 3-4V8zm16 0c-4 0-7 3-7 7v9h9v-9h-5c0-2.2 1.8-4 3-4V8z" />
                 </svg>
 
-                <p className="text-white/75 font-body text-base sm:text-lg leading-relaxed italic mb-6">
+                <p className="text-[#141413] font-body text-base sm:text-lg leading-relaxed italic mb-6">
                   "{testimonials[active].quote}"
                 </p>
 
@@ -60,12 +60,11 @@ export default function Testimonials() {
                   <img
                     src={testimonials[active].avatar}
                     alt={testimonials[active].name}
-                    className="w-12 h-12 rounded-full object-cover"
-                    style={{ border: '2px solid rgba(139,92,246,0.35)' }}
+                    className="w-12 h-12 rounded-full object-cover border-2 border-[#14453D]/30"
                   />
                   <div>
-                    <p className="font-heading font-bold text-white text-sm">{testimonials[active].name}</p>
-                    <p className="text-white/45 text-xs font-body">
+                    <p className="font-heading font-bold text-[#141413] text-sm">{testimonials[active].name}</p>
+                    <p className="text-[#575652] text-xs font-body">
                       {testimonials[active].role} · {testimonials[active].school}
                     </p>
                   </div>
@@ -78,12 +77,7 @@ export default function Testimonials() {
           <div className="flex items-center justify-center gap-4 mt-8">
             <button
               onClick={prev}
-              className="w-11 h-11 rounded-full flex items-center justify-center text-white/70 hover:text-white transition-all min-h-[44px]"
-              style={{
-                background: 'rgba(255,255,255,0.07)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(8px)',
-              }}
+              className="w-11 h-11 rounded-full flex items-center justify-center text-[#141413] hover:bg-[#14453D] hover:text-white transition-all min-h-[44px] bg-white border border-[#CECCC4]"
               aria-label="Previous testimonial"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,10 +98,7 @@ export default function Testimonials() {
                     style={{
                       width: i === active ? '24px' : '10px',
                       height: '10px',
-                      background: i === active
-                        ? 'linear-gradient(135deg, #5B28C6, #8B5CF6)'
-                        : 'rgba(255,255,255,0.18)',
-                      boxShadow: i === active ? '0 0 8px rgba(91,40,198,0.5)' : 'none',
+                      background: i === active ? '#14453D' : '#CECCC4',
                     }}
                   />
                 </button>
@@ -116,12 +107,7 @@ export default function Testimonials() {
 
             <button
               onClick={next}
-              className="w-11 h-11 rounded-full flex items-center justify-center text-white/70 hover:text-white transition-all min-h-[44px]"
-              style={{
-                background: 'rgba(255,255,255,0.07)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(8px)',
-              }}
+              className="w-11 h-11 rounded-full flex items-center justify-center text-[#141413] hover:bg-[#14453D] hover:text-white transition-all min-h-[44px] bg-white border border-[#CECCC4]"
               aria-label="Next testimonial"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

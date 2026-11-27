@@ -7,20 +7,35 @@ export default {
   theme: {
     extend: {
       colors: {
+        ivory: '#FAFAF7',
+        stone: '#F2F0EA',
+        ink: {
+          DEFAULT: '#141413',
+          muted: '#575652',
+        },
+        forest: {
+          DEFAULT: '#14453D',
+          dark: '#0D302A',
+          soft: '#EDF5F2',
+        },
+        ochre: {
+          DEFAULT: '#B85D28',
+          soft: '#FDF3EC',
+        },
         navy: {
-          DEFAULT: '#0A1349',
-          light: '#0E1A5E',
-          dark: '#060C30',
+          DEFAULT: '#141413',
+          light: '#232321',
+          dark: '#0A0A09',
         },
         purple: {
-          DEFAULT: '#5B28C6',
-          light: '#7B4FD4',
-          dark: '#4518A8',
-          glow: '#8B5CF6',
+          DEFAULT: '#14453D',
+          light: '#1E5F54',
+          dark: '#0D302A',
+          glow: '#B85D28',
         },
         cyan: {
-          water: '#06b6d4',
-          light: '#38bdf8',
+          water: '#14453D',
+          light: '#2D6A4F',
         },
       },
       fontFamily: {

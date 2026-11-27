@@ -41,7 +41,7 @@ const pillars = [
     ),
     title: 'Our Mission',
     description: 'To make practical AI education accessible to every school student in India — not as an elective, but as a foundational life skill that unlocks opportunity in the careers of tomorrow.',
-    accent: 'from-purple-glow to-purple-light',
+    accent: 'from-[#14453D] to-[#2D6A4F]',
   },
   {
     icon: (
@@ -51,7 +51,7 @@ const pillars = [
     ),
     title: 'What We Teach',
     description: 'From machine learning fundamentals and computer vision to AI ethics and real-world project building — our curriculum is hands-on, age-appropriate, and aligned with industry relevance.',
-    accent: 'from-cyan-water to-cyan-light',
+    accent: 'from-[#B85D28] to-[#D97706]',
   },
   {
     icon: (
@@ -61,7 +61,7 @@ const pillars = [
     ),
     title: 'Our Approach',
     description: 'We partner with schools through a formal MOU — starting with a zero-cost introductory day to build trust, then transitioning into a structured monthly program that teachers and principals stand behind.',
-    accent: 'from-indigo-400 to-purple-glow',
+    accent: 'from-[#141413] to-[#374151]',
   },
 ]
 
@@ -101,7 +101,7 @@ export default function About() {
             Shaping India's{' '}
             <span className="water-gradient-text">AI-Ready Generation</span>
           </motion.h2>
-          <motion.p variants={itemVariants} className="text-white/55 max-w-2xl mx-auto text-base sm:text-lg font-body leading-relaxed">
+          <motion.p variants={itemVariants} className="text-[#575652] max-w-2xl mx-auto text-base sm:text-lg font-body leading-relaxed">
             Tapasya AI was founded on a simple belief: that AI literacy should begin
             in school, not after college. We partner directly with school management
             to bring rigorous, practical AI education to students aged 14–18.
@@ -122,13 +122,12 @@ export default function About() {
               className="water-card rounded-2xl p-7 group"
             >
               <div
-                className={`w-14 h-14 bg-gradient-to-br ${pillar.accent} rounded-2xl flex items-center justify-center text-white mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
-                style={{ boxShadow: '0 8px 20px rgba(91,40,198,0.3)' }}
+                className={`w-14 h-14 bg-gradient-to-br ${pillar.accent} rounded-2xl flex items-center justify-center text-white mb-5 group-hover:scale-105 transition-transform duration-300 shadow-md`}
               >
                 {pillar.icon}
               </div>
-              <h3 className="text-xl font-heading font-bold text-white mb-3">{pillar.title}</h3>
-              <p className="text-white/55 font-body leading-relaxed text-sm">{pillar.description}</p>
+              <h3 className="text-xl font-heading font-bold text-[#141413] mb-3">{pillar.title}</h3>
+              <p className="text-[#575652] font-body leading-relaxed text-sm">{pillar.description}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -138,10 +137,10 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="text-4xl md:text-5xl font-heading font-bold text-white mb-2">
+                <div className="text-4xl md:text-5xl font-heading font-bold text-[#14453D] mb-2">
                   <CountUp target={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="text-white/55 font-body text-sm">{stat.label}</div>
+                <div className="text-[#575652] font-body text-sm font-medium">{stat.label}</div>
               </div>
             ))}
           </div>

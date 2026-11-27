@@ -2,7 +2,7 @@ export default function BrandMark({ className = 'h-[26px] w-auto inline-block' }
   return (
     <svg className={className} viewBox="400 110 1200 1200" xmlns="http://www.w3.org/2000/svg">
 <g transform="translate(0.000000,2000.000000) scale(0.100000,-0.100000)"
-fill="#ffffff" stroke="none">
+fill="currentColor" stroke="none">
 <path d="M9855 17518 c-38 -56 -144 -204 -235 -329 -91 -126 -221 -308 -290
 -406 -69 -97 -161 -227 -205 -290 -44 -62 -119 -168 -166 -235 -155 -222 -422
 -603 -793 -1128 -115 -162 -240 -340 -279 -395 -39 -55 -92 -129 -117 -165

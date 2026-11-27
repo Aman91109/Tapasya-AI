@@ -10,6 +10,7 @@ function NeuralCanvas() {
     const ctx = canvas.getContext('2d')
     let animId
     let nodes = []
+    const mouse = { x: null, y: null }
     const NODE_COUNT = 55
 
     const resize = () => {
@@ -24,8 +25,20 @@ function NeuralCanvas() {
       }))
     }
 
+    const onMouseMove = (e) => {
+      const rect = canvas.getBoundingClientRect()
+      mouse.x = e.clientX - rect.left
+      mouse.y = e.clientY - rect.top
+    }
+    const onMouseLeave = () => {
+      mouse.x = null
+      mouse.y = null
+    }
+
     resize()
     window.addEventListener('resize', resize)
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('mouseleave', onMouseLeave)
 
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -36,9 +49,24 @@ function NeuralCanvas() {
         if (n.x < 0 || n.x > canvas.width)  n.vx *= -1
         if (n.y < 0 || n.y > canvas.height) n.vy *= -1
 
+        // Subtle interactive attraction/reaction near mouse cursor
+        if (mouse.x !== null && mouse.y !== null) {
+          const mdx = mouse.x - n.x
+          const mdy = mouse.y - n.y
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy)
+          if (mdist < 180) {
+            ctx.beginPath()
+            ctx.moveTo(n.x, n.y)
+            ctx.lineTo(mouse.x, mouse.y)
+            ctx.strokeStyle = `rgba(20, 69, 61, ${(1 - mdist / 180) * 0.18})`
+            ctx.lineWidth = 0.8
+            ctx.stroke()
+          }
+        }
+
         ctx.beginPath()
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.55)'
+        ctx.fillStyle = 'rgba(20, 69, 61, 0.25)'
         ctx.fill()
       })
 
@@ -48,11 +76,11 @@ function NeuralCanvas() {
           const dy = nodes[i].y - nodes[j].y
           const dist = Math.sqrt(dx * dx + dy * dy)
           if (dist < 140) {
-            const alpha = (1 - dist / 140) * 0.22
+            const alpha = (1 - dist / 140) * 0.14
             ctx.beginPath()
             ctx.moveTo(nodes[i].x, nodes[i].y)
             ctx.lineTo(nodes[j].x, nodes[j].y)
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`
+            ctx.strokeStyle = `rgba(184, 93, 40, ${alpha})`
             ctx.lineWidth = 0.8
             ctx.stroke()
           }
@@ -65,6 +93,8 @@ function NeuralCanvas() {
     return () => {
       cancelAnimationFrame(animId)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mouseleave', onMouseLeave)
     }
   }, [])
 
@@ -85,17 +115,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-transparent"
       aria-label="Hero section"
     >
-      {/* Deep background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#060C30] via-[#0A1349] to-[#0d1060]" />
-
-      {/* Watermorphism blobs */}
-      <div className="blob blob-1 w-[600px] h-[600px] top-[-100px] right-[-100px] opacity-70" />
-      <div className="blob blob-2 w-[400px] h-[400px] bottom-[-50px] left-[-80px] opacity-60" style={{ animationDelay: '-3s' }} />
-      <div className="blob blob-3 w-[300px] h-[300px] top-1/2 left-1/3 opacity-40" style={{ animationDelay: '-5s' }} />
-
       {/* Neural Canvas */}
       <div className="absolute inset-0">
         <NeuralCanvas />
@@ -112,16 +134,14 @@ export default function Hero() {
           {/* Badge */}
           <motion.div variants={itemVariants} className="flex justify-center mb-6">
             <span
-              className="inline-flex items-center gap-2 text-white/90 text-sm font-medium px-5 py-2 rounded-full"
+              className="inline-flex items-center gap-2 text-[#14453D] text-sm font-medium px-5 py-2 rounded-full"
               style={{
-                background: 'rgba(91,40,198,0.2)',
-                border: '1px solid rgba(139,92,246,0.3)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                boxShadow: '0 0 20px rgba(91,40,198,0.15)',
+                background: '#EDF5F2',
+                border: '1px solid #C7DED5',
+                boxShadow: '0 4px 12px rgba(20,69,61,0.08)',
               }}
             >
-              <span className="w-2 h-2 bg-purple-glow rounded-full animate-pulse" />
+              <span className="w-2 h-2 bg-[#B85D28] rounded-full animate-pulse" />
               AI Education for the Next Generation
             </span>
           </motion.div>
@@ -129,7 +149,7 @@ export default function Hero() {
           {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-[#141413] mb-6 leading-tight"
           >
             Preparing Students for an{' '}
             <span className="water-gradient-text">
@@ -140,7 +160,7 @@ export default function Hero() {
           {/* Subheadline */}
           <motion.p
             variants={itemVariants}
-            className="text-base sm:text-lg md:text-xl text-white/65 mb-10 max-w-2xl mx-auto leading-relaxed font-body"
+            className="text-base sm:text-lg md:text-xl text-[#575652] mb-10 max-w-2xl mx-auto leading-relaxed font-body"
           >
             Tapasya AI brings practical, credible AI education directly to schools —
             starting with a free one-day workshop and growing into a transformative
@@ -177,15 +197,15 @@ export default function Hero() {
           {/* Scroll indicator */}
           <motion.div
             variants={itemVariants}
-            className="mt-20 flex flex-col items-center gap-2 opacity-50"
+            className="mt-20 flex flex-col items-center gap-2 opacity-60"
           >
-            <span className="text-white/60 text-xs font-body uppercase tracking-widest">Scroll to explore</span>
+            <span className="text-[#575652] text-xs font-body uppercase tracking-widest">Scroll to explore</span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.5 }}
-              className="w-5 h-8 border-2 border-white/25 rounded-full flex items-start justify-center pt-1"
+              className="w-5 h-8 border-2 border-[#CECCC4] rounded-full flex items-start justify-center pt-1"
             >
-              <div className="w-1 h-2 bg-white/50 rounded-full" />
+              <div className="w-1 h-2 bg-[#14453D] rounded-full" />
             </motion.div>
           </motion.div>
         </motion.div>

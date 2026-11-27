@@ -137,7 +137,7 @@ export default function Gallery() {
             AI Learning in{' '}
             <span className="water-gradient-text">Action</span>
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto font-body text-sm sm:text-base">
+          <p className="text-[#575652] max-w-xl mx-auto font-body text-sm sm:text-base">
             A glimpse into our workshops and monthly sessions across partner schools.
           </p>
         </motion.div>
@@ -151,18 +151,17 @@ export default function Gallery() {
               className={`px-4 py-2 rounded-full text-sm font-body font-medium transition-all duration-200 min-h-[36px] ${
                 filter === school
                   ? 'text-white'
-                  : 'text-white/55 hover:text-white/80'
+                  : 'text-[#575652] hover:text-[#141413]'
               }`}
               style={filter === school
                 ? {
-                    background: 'linear-gradient(135deg, #5B28C6, #8B5CF6)',
-                    border: '1px solid rgba(139,92,246,0.6)',
-                    boxShadow: '0 4px 16px rgba(91,40,198,0.35)',
+                    background: '#14453D',
+                    border: '1px solid #0D302A',
+                    boxShadow: '0 3px 0 #0A2520',
                   }
                 : {
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.10)',
-                    backdropFilter: 'blur(8px)',
+                    background: '#FFFFFF',
+                    border: '1px solid #CECCC4',
                   }
               }
             >
@@ -195,15 +194,15 @@ export default function Gallery() {
                   className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060C30]/90 via-[#0A1349]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
                   <p className="text-white font-heading font-semibold text-sm leading-tight mb-0.5">{session.schoolName}</p>
-                  <p className="text-white/65 text-xs font-body">
+                  <p className="text-white/80 text-xs font-body">
                     {new Date(session.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short' })}
                   </p>
                 </div>
-                <div className="p-4">
-                  <p className="text-white/75 font-body text-sm leading-snug line-clamp-2">{session.caption}</p>
-                  <p className="text-purple-300 text-xs font-body mt-1.5 font-medium">{session.schoolName}</p>
+                <div className="p-4 bg-white/40 backdrop-blur-md">
+                  <p className="text-[#141413] font-body text-sm leading-snug line-clamp-2">{session.caption}</p>
+                  <p className="text-[#B85D28] text-xs font-body mt-1.5 font-semibold">{session.schoolName}</p>
                 </div>
               </article>
             ))}

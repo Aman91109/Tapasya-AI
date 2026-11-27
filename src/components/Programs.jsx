@@ -22,9 +22,9 @@ const programs = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
       </svg>
     ),
-    iconGrad: 'from-emerald-400 to-teal-500',
-    badgeStyle: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30',
-    accentColor: 'text-emerald-300',
+    iconGrad: 'from-[#14453D] to-[#2D6A4F]',
+    badgeStyle: 'bg-[#EDF5F2] text-[#14453D] border border-[#C7DED5]',
+    accentColor: 'text-[#14453D]',
     highlight: false,
   },
   {
@@ -47,9 +47,9 @@ const programs = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M13 10V3L4 14h7v7l9-11h-7z" />
       </svg>
     ),
-    iconGrad: 'from-purple-DEFAULT to-purple-glow',
-    badgeStyle: 'bg-purple-glow/20 text-purple-300 border border-purple-glow/30',
-    accentColor: 'text-purple-300',
+    iconGrad: 'from-[#B85D28] to-[#D97706]',
+    badgeStyle: 'bg-[#FDF3EC] text-[#B85D28] border border-[#F2D5C0]',
+    accentColor: 'text-[#B85D28]',
     highlight: true,
   },
 ]
@@ -69,10 +69,7 @@ export default function Programs() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="programs" className="section-padding relative overflow-hidden" aria-label="Our Programs">
-      {/* Blobs */}
-      <div className="blob blob-1 w-[500px] h-[500px] top-[-100px] right-[-100px] opacity-30" style={{ animationDelay: '-2s' }} />
-
+    <section id="programs" className="section-padding relative overflow-hidden bg-white/20 border-y border-white/60" aria-label="Our Programs">
       <div className="container-max relative z-10">
         {/* Heading */}
         <motion.div
@@ -87,7 +84,7 @@ export default function Programs() {
             Two Ways to Bring AI{' '}
             <span className="water-gradient-text">to Your School</span>
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto font-body text-sm sm:text-base">
+          <p className="text-[#575652] max-w-xl mx-auto font-body text-sm sm:text-base">
             Whether you're just exploring or ready to commit, we have a path designed to earn your trust first.
           </p>
         </motion.div>
@@ -103,18 +100,12 @@ export default function Programs() {
             <motion.div
               key={program.title}
               variants={itemVariants}
-              className={`relative water-card rounded-3xl p-7 sm:p-8 flex flex-col ${program.highlight ? 'ring-1 ring-purple-glow/30' : ''}`}
+              className={`relative water-card rounded-3xl p-7 sm:p-8 flex flex-col ${program.highlight ? 'ring-2 ring-[#14453D]/30' : ''}`}
             >
-              {/* Highlight glow */}
-              {program.highlight && (
-                <div className="absolute -inset-px rounded-3xl bg-gradient-to-br from-purple-DEFAULT/20 via-transparent to-cyan-water/10 opacity-60 pointer-events-none" />
-              )}
-
               {/* Icon + Badge */}
               <div className="flex items-start justify-between mb-6 relative z-10">
                 <div
-                  className={`w-14 h-14 bg-gradient-to-br ${program.iconGrad} rounded-2xl flex items-center justify-center text-white shadow-lg`}
-                  style={{ boxShadow: program.highlight ? '0 8px 20px rgba(91,40,198,0.4)' : '0 8px 20px rgba(16,185,129,0.3)' }}
+                  className={`w-14 h-14 bg-gradient-to-br ${program.iconGrad} rounded-2xl flex items-center justify-center text-white shadow-md`}
                 >
                   {program.icon}
                 </div>
@@ -124,15 +115,15 @@ export default function Programs() {
               </div>
 
               {/* Title */}
-              <div className="relative z-10">
-                <h3 className="text-xl sm:text-2xl font-heading font-bold text-white mb-1">{program.title}</h3>
+              <div className="relative z-10 flex flex-col flex-1">
+                <h3 className="text-xl sm:text-2xl font-heading font-bold text-[#141413] mb-1">{program.title}</h3>
                 <p className={`text-sm font-body font-medium mb-4 ${program.accentColor}`}>{program.subtitle}</p>
-                <p className="text-white/55 font-body text-sm leading-relaxed mb-6">{program.description}</p>
+                <p className="text-[#575652] font-body text-sm leading-relaxed mb-6">{program.description}</p>
 
                 {/* Features */}
                 <ul className="flex flex-col gap-2.5 mb-8 flex-1">
                   {program.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-white/70 font-body">
+                    <li key={f} className="flex items-start gap-2.5 text-sm text-[#141413]/85 font-body">
                       <svg
                         className={`w-4 h-4 mt-0.5 flex-shrink-0 ${program.accentColor}`}
                         fill="currentColor" viewBox="0 0 20 20"
@@ -148,7 +139,7 @@ export default function Programs() {
                 <a
                   href={program.ctaHref}
                   onClick={(e) => { e.preventDefault(); document.querySelector(program.ctaHref)?.scrollIntoView({ behavior: 'smooth' }) }}
-                  className={program.highlight ? 'btn-primary justify-center w-full' : 'btn-outline justify-center w-full'}
+                  className={program.highlight ? 'btn-primary btn-partner-pulse justify-center w-full' : 'btn-outline justify-center w-full'}
                 >
                   {program.cta}
                 </a>

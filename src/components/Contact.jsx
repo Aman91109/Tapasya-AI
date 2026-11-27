@@ -9,8 +9,8 @@ const contactInfo = [
       </svg>
     ),
     label: 'Email',
-    value: 'tapasyaai01@gmail.com',
-    href: 'mailto:tapasyaai01@gmail.com',
+    value: 'hello@tapasya.ai',
+    href: 'mailto:hello@tapasya.ai',
   },
   {
     icon: (
@@ -46,14 +46,14 @@ const contactInfo = [
 ]
 
 export default function Contact() {
-  const ref = useRef(null)
+  const ref    = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   const [form, setForm] = useState({ name: '', school: '', email: '', phone: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [loading, setLoading]     = useState(false)
+  const [error, setError]         = useState('')
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const handleChange  = (e) => setForm({ ...form, [e.target.name]: e.target.value })
   // OLD CODE (Bug: only simulated submission with setTimeout, never sent an email):
   // const handleSubmit = (e) => {
   //   e.preventDefault()
@@ -65,7 +65,7 @@ export default function Contact() {
     setLoading(true)
     setError('')
     try {
-      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/tapasyaai01@gmail.com'
+      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/hello@tapasya.ai'
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -85,7 +85,7 @@ export default function Contact() {
       }
       setSubmitted(true)
     } catch (err) {
-      setError('Could not send your message. Please email tapasyaai01@gmail.com or contact us on WhatsApp.')
+      setError('Could not send your message. Please email hello@tapasya.ai or contact us on WhatsApp.')
     } finally {
       setLoading(false)
     }
@@ -110,7 +110,7 @@ export default function Contact() {
             Bring AI Education{' '}
             <span className="water-gradient-text">to Your School</span>
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto font-body text-sm sm:text-base">
+          <p className="text-[#575652] max-w-xl mx-auto font-body text-sm sm:text-base">
             Reach out to schedule a free introductory workshop or to learn more about
             our monthly AI skills program. We respond within 24 hours.
           </p>
@@ -126,27 +126,22 @@ export default function Contact() {
           >
             {/* Contact Details Card */}
             <div className="water-card rounded-2xl p-6 flex flex-col gap-4">
-              <h3 className="text-white font-heading font-bold text-lg mb-1">Contact Details</h3>
+              <h3 className="text-[#141413] font-heading font-bold text-lg mb-1">Contact Details</h3>
               {contactInfo.map((info) => (
                 <div key={info.label} className="flex items-start gap-3">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{
-                      background: 'rgba(91,40,198,0.2)',
-                      border: '1px solid rgba(139,92,246,0.2)',
-                      color: '#a78bfa',
-                    }}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-[#EDF5F2] border border-[#C7DED5] text-[#14453D]"
                   >
                     {info.icon}
                   </div>
                   <div>
-                    <p className="text-white/40 text-xs font-body mb-0.5">{info.label}</p>
+                    <p className="text-[#8A8882] text-xs font-body mb-0.5">{info.label}</p>
                     {info.href ? (
-                      <a href={info.href} className="text-white/85 font-body text-sm hover:text-purple-300 transition-colors" target={info.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                      <a href={info.href} className="text-[#141413] font-body text-sm font-medium hover:text-[#14453D] transition-colors" target={info.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
                         {info.value}
                       </a>
                     ) : (
-                      <p className="text-white/85 font-body text-sm">{info.value}</p>
+                      <p className="text-[#141413] font-body text-sm font-medium">{info.value}</p>
                     )}
                   </div>
                 </div>
@@ -155,8 +150,8 @@ export default function Contact() {
 
             {/* Quick call card */}
             <div className="water-card rounded-2xl p-6">
-              <p className="text-white/70 font-body text-sm leading-relaxed">
-                <span className="text-purple-300 font-semibold">Prefer a quick call?</span>{' '}
+              <p className="text-[#575652] font-body text-sm leading-relaxed">
+                <span className="text-[#B85D28] font-semibold">Prefer a quick call?</span>{' '}
                 We're happy to schedule a 30-minute discovery call with school management —
                 no sales pressure, just a genuine conversation about your students' future.
               </p>
@@ -173,15 +168,14 @@ export default function Contact() {
             {submitted ? (
               <div className="water-card rounded-2xl p-10 flex flex-col items-center justify-center text-center h-full min-h-[400px]">
                 <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center mb-4"
-                  style={{ background: 'rgba(16,185,129,0.2)', border: '1px solid rgba(16,185,129,0.3)' }}
+                  className="w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-[#EDF5F2] border border-[#C7DED5]"
                 >
-                  <svg className="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-8 h-8 text-[#14453D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-white font-heading font-bold text-xl mb-2">Message Received!</h3>
-                <p className="text-white/55 font-body text-sm">
+                <h3 className="text-[#141413] font-heading font-bold text-xl mb-2">Message Received!</h3>
+                <p className="text-[#575652] font-body text-sm">
                   Thank you for reaching out. Our team will get back to you within 24 hours.
                 </p>
               </div>
@@ -193,7 +187,7 @@ export default function Contact() {
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-white/55 text-xs font-body font-medium mb-1.5">Your Name *</label>
+                    <label htmlFor="name" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Your Name *</label>
                     <input
                       id="name" name="name" type="text" required
                       value={form.name} onChange={handleChange}
@@ -202,7 +196,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="school" className="block text-white/55 text-xs font-body font-medium mb-1.5">School Name *</label>
+                    <label htmlFor="school" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">School Name *</label>
                     <input
                       id="school" name="school" type="text" required
                       value={form.school} onChange={handleChange}
@@ -211,7 +205,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-white/55 text-xs font-body font-medium mb-1.5">Email Address *</label>
+                    <label htmlFor="email" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Email Address *</label>
                     <input
                       id="email" name="email" type="email" required
                       value={form.email} onChange={handleChange}
@@ -220,7 +214,7 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="block text-white/55 text-xs font-body font-medium mb-1.5">Phone Number</label>
+                    <label htmlFor="phone" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Phone Number</label>
                     <input
                       id="phone" name="phone" type="tel"
                       value={form.phone} onChange={handleChange}
@@ -230,7 +224,7 @@ export default function Contact() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-white/55 text-xs font-body font-medium mb-1.5">Message</label>
+                  <label htmlFor="message" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Message</label>
                   <textarea
                     id="message" name="message" rows={4}
                     value={form.message} onChange={handleChange}
