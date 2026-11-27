@@ -256,7 +256,7 @@ export default function TermsOfUse() {
             <p className="text-gray-700 leading-relaxed max-w-prose mb-4">For any question about these Terms, reach out to us directly:</p>
             <div className="bg-navy text-white rounded-xl p-8 max-w-prose mt-2 shadow-lg">
               <h3 className="text-white text-lg font-bold mb-3">Tapasya AI &mdash; General Enquiries</h3>
-              <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:hello@tapasya.ai" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">hello@tapasya.ai</a></p>
+              <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:tapasyaai01@gmail.com" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">tapasyaai01@gmail.com</a></p>
             </div>
           </section>
         </div>

@@ -1,6 +1,10 @@
 import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
+const CONTACT_EMAIL = 'tapasyaai01@gmail.com'
+const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in?utm_source=qr&bqrl=aTdubjR0bWt1ZWU='
+const INITIAL_FORM = { name: '', school: '', email: '', phone: '', message: '' }
+
 const contactInfo = [
   {
     icon: (
@@ -9,8 +13,8 @@ const contactInfo = [
       </svg>
     ),
     label: 'Email',
-    value: 'hello@tapasya.ai',
-    href: 'mailto:hello@tapasya.ai',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     icon: (
@@ -43,49 +47,102 @@ const contactInfo = [
     value: '+91 95087 25672',
     href: 'https://wa.me/919508725672',
   },
+  {
+    icon: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+      </svg>
+    ),
+    label: 'Instagram',
+    value: '@tapasyaai.in',
+    href: INSTAGRAM_URL,
+  },
 ]
 
 export default function Contact() {
   const ref    = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [form, setForm] = useState({ name: '', school: '', email: '', phone: '', message: '' })
+  const [form, setForm] = useState(INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading]     = useState(false)
   const [error, setError]         = useState('')
 
-  const handleChange  = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  // OLD CODE (Bug: only simulated submission with setTimeout, never sent an email):
-  // const handleSubmit = (e) => {
-  //   e.preventDefault()
-  //   setLoading(true)
-  //   setTimeout(() => { setLoading(false); setSubmitted(true) }, 1200)
-  // }
+  const handleChange = (e) => {
+    if (error) setError('')
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `New Partnership Inquiry: ${form.school.trim() || 'School'} (${form.name.trim() || 'Contact'})`
+    )
+    const body = encodeURIComponent(
+      `Name: ${form.name.trim()}\nSchool: ${form.school.trim()}\nEmail: ${form.email.trim()}\nPhone: ${form.phone.trim() || 'Not provided'}\n\nMessage:\n${form.message.trim() || 'No message provided'}`
+    )
+    return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
+    const name = form.name.trim()
+    const school = form.school.trim()
+    const email = form.email.trim()
+    const phone = form.phone.trim()
+    const message = form.message.trim()
+
+    if (!name || !school || !email) {
+      setError('Please fill in your name, school name, and email address.')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+
     setLoading(true)
     setError('')
     try {
-      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || 'https://formsubmit.co/ajax/hello@tapasya.ai'
+      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: form.name,
-          school: form.school,
-          email: form.email,
-          phone: form.phone || 'Not provided',
-          message: form.message || 'No message provided',
-          _subject: `New Partnership Inquiry: ${form.school} (${form.name})`,
-          _replyto: form.email,
+          name,
+          school,
+          email,
+          phone: phone || 'Not provided',
+          message: message || 'No message provided',
+          _subject: `New Partnership Inquiry: ${school} (${name})`,
+          _replyto: email,
+          _captcha: 'false',
+          _template: 'table',
+          _honey: '',
         }),
       })
-      const data = await res.json()
-      if (!res.ok || data.success === 'false' || data.success === false) {
-        throw new Error(data.message || 'Failed to send inquiry')
+      const raw = await res.text()
+      let data = {}
+      try {
+        data = raw ? JSON.parse(raw) : {}
+      } catch {
+        data = {}
       }
+
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        const serverMsg = typeof data.message === 'string' ? data.message : ''
+        if (serverMsg.toLowerCase().includes('activation')) {
+          throw new Error(`Form email activation is pending for ${CONTACT_EMAIL}. Please check your inbox for FormSubmit's activation link, or send directly via email below.`)
+        }
+        throw new Error(serverMsg || 'Failed to send inquiry')
+      }
+
+      setForm(INITIAL_FORM)
       setSubmitted(true)
     } catch (err) {
-      setError('Could not send your message. Please email hello@tapasya.ai or contact us on WhatsApp.')
+      setError(
+        err instanceof Error && err.message && err.message !== 'Failed to fetch' && err.message !== 'Failed to send inquiry'
+          ? err.message
+          : `Could not send your message right now. Please email ${CONTACT_EMAIL} or contact us on WhatsApp.`
+      )
     } finally {
       setLoading(false)
     }
@@ -103,7 +160,7 @@ export default function Contact() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-10 sm:mb-14"
         >
           <p className="section-label mb-3">Get In Touch</p>
           <h2 className="section-heading mb-4">
@@ -116,7 +173,7 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 max-w-5xl mx-auto">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -125,7 +182,7 @@ export default function Contact() {
             className="lg:col-span-2 flex flex-col gap-5"
           >
             {/* Contact Details Card */}
-            <div className="water-card rounded-2xl p-6 flex flex-col gap-4">
+            <div className="water-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
               <h3 className="text-[#141413] font-heading font-bold text-lg mb-1">Contact Details</h3>
               {contactInfo.map((info) => (
                 <div key={info.label} className="flex items-start gap-3">
@@ -134,14 +191,19 @@ export default function Contact() {
                   >
                     {info.icon}
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-[#8A8882] text-xs font-body mb-0.5">{info.label}</p>
                     {info.href ? (
-                      <a href={info.href} className="text-[#141413] font-body text-sm font-medium hover:text-[#14453D] transition-colors" target={info.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                      <a
+                        href={info.href}
+                        className="text-[#141413] font-body text-sm font-medium hover:text-[#14453D] transition-colors break-all inline-block"
+                        target={info.href.startsWith('http') ? '_blank' : undefined}
+                        rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
                         {info.value}
                       </a>
                     ) : (
-                      <p className="text-[#141413] font-body text-sm font-medium">{info.value}</p>
+                      <p className="text-[#141413] font-body text-sm font-medium break-words">{info.value}</p>
                     )}
                   </div>
                 </div>
@@ -149,7 +211,7 @@ export default function Contact() {
             </div>
 
             {/* Quick call card */}
-            <div className="water-card rounded-2xl p-6">
+            <div className="water-card rounded-2xl p-5 sm:p-6">
               <p className="text-[#575652] font-body text-sm leading-relaxed">
                 <span className="text-[#B85D28] font-semibold">Prefer a quick call?</span>{' '}
                 We're happy to schedule a 30-minute discovery call with school management —
@@ -166,7 +228,7 @@ export default function Contact() {
             className="lg:col-span-3"
           >
             {submitted ? (
-              <div className="water-card rounded-2xl p-10 flex flex-col items-center justify-center text-center h-full min-h-[400px]">
+              <div className="water-card rounded-2xl p-6 sm:p-10 flex flex-col items-center justify-center text-center h-full min-h-[320px] sm:min-h-[400px]">
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-[#EDF5F2] border border-[#C7DED5]"
                 >
@@ -175,21 +237,29 @@ export default function Contact() {
                   </svg>
                 </div>
                 <h3 className="text-[#141413] font-heading font-bold text-xl mb-2">Message Received!</h3>
-                <p className="text-[#575652] font-body text-sm">
-                  Thank you for reaching out. Our team will get back to you within 24 hours.
+                <p className="text-[#575652] font-body text-sm max-w-md mb-6">
+                  Thank you for reaching out. Your inquiry has been sent to {CONTACT_EMAIL}, and our team will get back to you within 24 hours.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="btn-secondary text-sm"
+                >
+                  Send Another Message
+                </button>
               </div>
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="water-card rounded-2xl p-6 md:p-8 flex flex-col gap-5"
+                noValidate
+                className="water-card rounded-2xl p-5 sm:p-6 md:p-8 flex flex-col gap-4 sm:gap-5"
                 aria-label="Partnership inquiry form"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label htmlFor="name" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Your Name *</label>
                     <input
-                      id="name" name="name" type="text" required
+                      id="name" name="name" type="text" required autoComplete="name"
                       value={form.name} onChange={handleChange}
                       placeholder="Principal / Coordinator name"
                       className="water-input"
@@ -198,7 +268,7 @@ export default function Contact() {
                   <div>
                     <label htmlFor="school" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">School Name *</label>
                     <input
-                      id="school" name="school" type="text" required
+                      id="school" name="school" type="text" required autoComplete="organization"
                       value={form.school} onChange={handleChange}
                       placeholder="Name of your school"
                       className="water-input"
@@ -207,7 +277,7 @@ export default function Contact() {
                   <div>
                     <label htmlFor="email" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Email Address *</label>
                     <input
-                      id="email" name="email" type="email" required
+                      id="email" name="email" type="email" required autoComplete="email"
                       value={form.email} onChange={handleChange}
                       placeholder="your@school.edu"
                       className="water-input"
@@ -216,7 +286,7 @@ export default function Contact() {
                   <div>
                     <label htmlFor="phone" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Phone Number</label>
                     <input
-                      id="phone" name="phone" type="tel"
+                      id="phone" name="phone" type="tel" autoComplete="tel"
                       value={form.phone} onChange={handleChange}
                       placeholder="+91 XXXXX XXXXX"
                       className="water-input"
@@ -232,11 +302,24 @@ export default function Contact() {
                     className="water-input resize-none"
                   />
                 </div>
-                {error && <p className="text-rose-400 text-xs font-body">{error}</p>}
+                {error && (
+                  <div
+                    role="alert"
+                    className="rounded-xl p-3 text-xs font-body text-rose-700 bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <span>{error}</span>
+                    <a
+                      href={buildMailtoHref()}
+                      className="text-[#14453D] hover:text-[#0D302A] underline underline-offset-2 font-semibold whitespace-nowrap flex-shrink-0"
+                    >
+                      Open Email App
+                    </a>
+                  </div>
+                )}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-primary justify-center py-4 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="btn-primary w-full justify-center py-4 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <>

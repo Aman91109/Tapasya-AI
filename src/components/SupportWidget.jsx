@@ -34,8 +34,15 @@ export default function SupportWidget() {
         botResponse = "We offer zero-cost introductory workshops for schools — a full day of AI education with no commitment. Book one via the Contact section!"
       } else if (lowerInput.includes('program') || lowerInput.includes('course') || lowerInput.includes('pricing')) {
         botResponse = "Our monthly AI program delivers 4 structured sessions/month for students aged 14–18. We partner via a formal MOU with school management."
-      } else if (lowerInput.includes('contact') || lowerInput.includes('phone') || lowerInput.includes('whatsapp')) {
-        botResponse = "You can reach us on WhatsApp (+91 95087 25672), email (hello@tapasya.ai), or use the Contact form on this page!"
+      } else if (
+        lowerInput.includes('contact') ||
+        lowerInput.includes('phone') ||
+        lowerInput.includes('whatsapp') ||
+        lowerInput.includes('email') ||
+        lowerInput.includes('instagram') ||
+        lowerInput.includes('social')
+      ) {
+        botResponse = "You can reach us on WhatsApp (+91 95087 25672), email (tapasyaai01@gmail.com), Instagram (@tapasyaai.in), or use the Contact form on this page!"
       } else if (lowerInput.includes('partner') || lowerInput.includes('school')) {
         botResponse = "We partner with 6+ schools across India! Check the 'Our Partners' section to see all our school collaborations."
       }

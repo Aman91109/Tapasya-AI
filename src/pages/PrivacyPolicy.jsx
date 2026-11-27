@@ -191,7 +191,7 @@ export default function PrivacyPolicy() {
             <p className="text-gray-700 leading-relaxed max-w-prose mb-4">For any privacy-related question, request, or concern, reach out to us directly:</p>
             <div className="bg-navy text-white rounded-xl p-8 max-w-prose mt-2 shadow-lg">
               <h3 className="text-white text-lg font-bold mb-3">Tapasya AI &mdash; Privacy Enquiries</h3>
-              <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:privacy@tapasya.ai" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">privacy@tapasya.ai</a></p>
+              <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:tapasyaai01@gmail.com" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">tapasyaai01@gmail.com</a></p>
               <p className="text-[#cfd0e6] text-sm mt-4">We aim to respond to all privacy requests within a reasonable time, and no later than 30 days.</p>
             </div>
           </section>
