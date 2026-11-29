@@ -2,7 +2,7 @@ import { useState, useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const CONTACT_EMAIL = 'tapasyaai01@gmail.com'
-const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in?utm_source=qr&bqrl=aTdubjR0bWt1ZWU='
+const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in/'
 const INITIAL_FORM = { name: '', school: '', email: '', phone: '', message: '' }
 
 const contactInfo = [
