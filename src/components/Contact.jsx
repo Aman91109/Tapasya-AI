@@ -210,13 +210,25 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Quick call card */}
+            {/* What happens next card */}
             <div className="water-card rounded-2xl p-5 sm:p-6">
-              <p className="text-[#575652] font-body text-sm leading-relaxed">
-                <span className="text-[#B85D28] font-semibold">Prefer a quick call?</span>{' '}
-                We're happy to schedule a 30-minute discovery call with school management —
-                no sales pressure, just a genuine conversation about your students' future.
+              <p className="text-[#14453D] font-heading font-bold text-sm mb-3">
+                What happens after you reach out?
               </p>
+              <ul className="flex flex-col gap-2 text-[#575652] font-body text-xs sm:text-sm leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <span className="text-[#B85D28] font-bold">1.</span>
+                  We schedule a 20-minute call with your Principal or Coordinator.
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-[#B85D28] font-bold">2.</span>
+                  We confirm a free 1-day campus AI workshop date for your students.
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-[#B85D28] font-bold">3.</span>
+                  Only if your faculty loves it do we plan a monthly school MOU.
+                </li>
+              </ul>
             </div>
           </motion.div>
 

@@ -34,94 +34,57 @@
 
 @layer components {
   /* ——————————————————————————————————————
-     TACTILE 3D BUTTON SYSTEM
+     BUTTON SYSTEM
   —————————————————————————————————————— */
   .btn-primary {
     @apply inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-all duration-200 font-heading;
-    background: linear-gradient(180deg, #252523 0%, #141413 100%);
+    background: linear-gradient(180deg, #1A574D 0%, #14453D 100%);
     color: #FFFFFF;
-    border: 1px solid #0B0B0A;
-    box-shadow: 0 4px 0 #090908, 0 12px 24px rgba(20, 20, 19, 0.14), inset 0 1px 0 rgba(255,255,255,0.16);
+    border: 1px solid #0D302A;
+    box-shadow: 0 2px 0 #0A2520, 0 10px 22px rgba(20, 69, 61, 0.2), inset 0 1px 0 rgba(255,255,255,0.18);
   }
   .btn-primary:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(180deg, #1A574D 0%, #14453D 100%);
-    border-color: #0D302A;
-    box-shadow: 0 5px 0 #0A2520, 0 16px 28px rgba(20, 69, 61, 0.22), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform: translateY(-1.5px);
+    background: linear-gradient(180deg, #1E6358 0%, #14453D 100%);
+    box-shadow: 0 4px 0 #0A2520, 0 14px 28px rgba(20, 69, 61, 0.26), inset 0 1px 0 rgba(255,255,255,0.22);
   }
   .btn-primary:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #090908, 0 4px 10px rgba(20, 20, 19, 0.12);
-  }
-
-  .btn-partner-pulse {
-    position: relative;
-    overflow: hidden;
-    animation: partnerGlow 2.8s ease-in-out infinite;
-  }
-
-  .btn-partner-pulse::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -120%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-      110deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.28) 50%,
-      transparent 100%
-    );
-    animation: partnerShimmer 3s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes partnerShimmer {
-    0%   { left: -120%; }
-    45%  { left: 140%; }
-    100% { left: 140%; }
-  }
-
-  @keyframes partnerGlow {
-    0%, 100% {
-      box-shadow: 0 4px 0 #090908, 0 0 0 0 rgba(20, 69, 61, 0.35);
-    }
-    50% {
-      box-shadow: 0 4px 0 #090908, 0 0 0 8px rgba(20, 69, 61, 0);
-    }
+    transform: translateY(1.5px);
+    box-shadow: 0 1px 0 #0A2520, 0 4px 10px rgba(20, 69, 61, 0.14);
   }
 
   .btn-secondary {
     @apply inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-all duration-200 font-heading;
     background: linear-gradient(180deg, #FFFFFF 0%, #F5F3EE 100%);
     color: #141413;
-    border: 1px solid #CECCC4;
-    box-shadow: 0 4px 0 #D6D3CB, 0 10px 20px rgba(20, 20, 19, 0.06), inset 0 1px 0 #FFFFFF;
+    border: 1px solid #D5D2CA;
+    box-shadow: 0 2px 0 #DFDCD4, 0 8px 18px rgba(20, 20, 19, 0.06), inset 0 1px 0 #FFFFFF;
   }
   .btn-secondary:hover {
-    border-color: #141413;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 #B9B5AB, 0 14px 26px rgba(20, 20, 19, 0.1);
+    border-color: #14453D;
+    color: #14453D;
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 0 #C7C3B8, 0 12px 24px rgba(20, 20, 19, 0.09);
   }
   .btn-secondary:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #D6D3CB;
+    transform: translateY(1.5px);
+    box-shadow: 0 1px 0 #DFDCD4;
   }
 
   .btn-outline {
     @apply inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-xl transition-all duration-200 font-heading;
-    background: rgba(255, 255, 255, 0.52);
+    background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(18px) saturate(180%);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
     color: #141413;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 20px rgba(20, 20, 19, 0.06);
+    border: 1px solid #D5D2CA;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 18px rgba(20, 20, 19, 0.05);
   }
   .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.78);
+    background: #FFFFFF;
     border-color: #14453D;
-    transform: translateY(-2px);
+    color: #14453D;
+    transform: translateY(-1.5px);
   }
 
   /* ——————————————————————————————————————
@@ -290,6 +253,80 @@
 }
 
 /* ——————————————————————————————————————
+   TESTIMONIAL MARQUEE (LEFT TO RIGHT)
+—————————————————————————————————————— */
+.testimonial-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.testimonial-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 34s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-marquee-viewport:hover .testimonial-marquee-track,
+.testimonial-marquee-viewport:focus-within .testimonial-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeftToRight {
+  0%   { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ——————————————————————————————————————
+   FOOTER ANIMATED AI PATTERN THEME
+—————————————————————————————————————— */
+.footer-ai-grid {
+  background-image:
+    linear-gradient(rgba(110, 231, 183, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 231, 183, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: aiGridDrift 24s linear infinite;
+}
+
+@keyframes aiGridDrift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 44px 44px, 44px 44px; }
+}
+
+.footer-ai-ribbon {
+  display: flex;
+  width: max-content;
+  animation: aiRibbonScroll 28s linear infinite;
+}
+
+.footer-ai-ribbon:hover {
+  animation-play-state: paused;
+}
+
+@keyframes aiRibbonScroll {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-ai-grid,
+  .footer-ai-ribbon {
+    animation: none;
+  }
+}
+
+/* ——————————————————————————————————————
    3D CAMPUS ROAD & RUNNING STUDENTS FOOTER
 —————————————————————————————————————— */
 .campus-scene {
@@ -440,11 +477,31 @@
   animation: strideB 0.36s ease-in-out infinite alternate;
 }
 
+.campus-cloud {
+  position: absolute;
+  left: -90px;
+  animation: cloudDrift 34s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.campus-cloud.c2 {
+  animation-duration: 46s;
+  animation-delay: -16s;
+}
+
+@keyframes cloudDrift {
+  0%   { transform: translateX(0); opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 120px)); opacity: 0; }
+}
+
 @keyframes runAcross {
   0%   { transform: translateX(0); opacity: 0; }
   6%   { opacity: 1; }
   90%  { opacity: 1; }
-  100% { transform: translateX(calc(100vw - 190px)); opacity: 0; }
+  100% { transform: translateX(calc(100vw - 200px)); opacity: 0; }
 }
 
 @keyframes runnerBob {

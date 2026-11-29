@@ -170,44 +170,62 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Auto-scrolling Carousel */}
-        <div className="relative overflow-hidden flex w-full -mx-4 sm:mx-0 px-4 sm:px-0">
-          <motion.div
-            className="flex gap-5 w-max py-4"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ ease: 'linear', duration: 60, repeat: Infinity }}
-          >
-            {Array(8).fill(filtered).flat().map((session, idx) => (
-              <article
-                key={`${session.id}-${idx}`}
-                className="group relative overflow-hidden rounded-2xl cursor-pointer water-card w-[260px] sm:w-[320px] shrink-0 flex-shrink-0"
-                onClick={() => openLightbox(idx % filtered.length)}
+        {/* Responsive Editorial Photo Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((session, idx) => (
+              <motion.article
+                key={session.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25 }}
+                className={`group relative overflow-hidden rounded-2xl cursor-pointer water-card flex flex-col ${
+                  filter === 'all' && idx === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
+                }`}
+                onClick={() => openLightbox(idx)}
                 tabIndex={0}
                 role="button"
                 aria-label={`View photo from ${session.schoolName}`}
-                onKeyDown={(e) => e.key === 'Enter' && openLightbox(idx % filtered.length)}
+                onKeyDown={(e) => e.key === 'Enter' && openLightbox(idx)}
               >
-                <img
-                  src={session.image}
-                  alt={session.caption}
-                  loading="lazy"
-                  className="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <p className="text-white font-heading font-semibold text-sm leading-tight mb-0.5">{session.schoolName}</p>
-                  <p className="text-white/80 text-xs font-body">
-                    {new Date(session.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short' })}
+                <div className="relative overflow-hidden">
+                  <img
+                    src={session.image}
+                    alt={session.caption}
+                    loading="lazy"
+                    className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                      filter === 'all' && idx === 0 ? 'h-64 sm:h-72' : 'h-56 sm:h-60'
+                    }`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+                    <span className="text-white/90 text-xs font-body font-medium">
+                      {new Date(session.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+                    </span>
+                    <span className="text-xs font-heading font-semibold bg-white/90 text-[#14453D] px-3 py-1 rounded-full">
+                      View Photo
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between bg-white/55">
+                  <p className="text-[#141413] font-body text-sm leading-relaxed mb-3">
+                    {session.caption}
                   </p>
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E4E2DC]/80">
+                    <p className="text-[#14453D] text-xs font-heading font-semibold">{session.schoolName}</p>
+                    <span className="text-[#8A8882] text-xs font-body">
+                      {new Date(session.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
+                    </span>
+                  </div>
                 </div>
-                <div className="p-4 bg-white/40 backdrop-blur-md">
-                  <p className="text-[#141413] font-body text-sm leading-snug line-clamp-2">{session.caption}</p>
-                  <p className="text-[#B85D28] text-xs font-body mt-1.5 font-semibold">{session.schoolName}</p>
-                </div>
-              </article>
+              </motion.article>
             ))}
-          </motion.div>
-        </div>
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       {/* Lightbox */}

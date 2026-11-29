@@ -1,7 +1,7 @@
 export default function CampusTicker() {
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none select-none border-t border-[#CECCC4]/90"
+      className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none select-none border-t border-[#CECCC4]/90 shadow-[0_-6px_24px_rgba(20,20,19,0.06)]"
       aria-hidden="true"
     >
       <div
@@ -9,12 +9,12 @@ export default function CampusTicker() {
         style={{ height: '132px', marginBottom: 0, borderBottom: 'none' }}
       >
         {/* Drifting Clouds */}
-        <div className="campus-cloud" style={{ top: '8px' }}>
+        <div className="campus-cloud hidden sm:block" style={{ top: '12px' }}>
           <svg width="68" height="24" viewBox="0 0 78 28" fill="none">
             <path d="M16 24H64C70 24 74 20 74 15C74 10.5 70.5 7 66 7C64.5 3 60.5 0 55.5 0C49.5 0 44.5 4.5 44 10C42 8.5 39.5 7.5 36.5 7.5C30 7.5 25 12 24.5 18C22 16.5 19 16 16 16C10.5 16 6 19.5 6 23.5C6 23.8 11 24 16 24Z" fill="#FFFFFF" opacity="0.85" />
           </svg>
         </div>
-        <div className="campus-cloud c2" style={{ top: '16px' }}>
+        <div className="campus-cloud c2 hidden sm:block" style={{ top: '20px' }}>
           <svg width="52" height="20" viewBox="0 0 78 28" fill="none">
             <path d="M16 24H64C70 24 74 20 74 15C74 10.5 70.5 7 66 7C64.5 3 60.5 0 55.5 0C49.5 0 44.5 4.5 44 10C42 8.5 39.5 7.5 36.5 7.5C30 7.5 25 12 24.5 18C22 16.5 19 16 16 16C10.5 16 6 19.5 6 23.5C6 23.8 11 24 16 24Z" fill="#FFFFFF" opacity="0.7" />
           </svg>
@@ -24,7 +24,7 @@ export default function CampusTicker() {
 
         {/* 3D Isometric School Building (Left) */}
         <div className="school-building" style={{ bottom: '24px', left: '16px' }}>
-          <svg width="136" height="104" viewBox="0 0 185 140" fill="none">
+          <svg className="w-[108px] h-[82px] sm:w-[136px] sm:h-[104px]" viewBox="0 0 185 140" fill="none">
             <defs>
               <linearGradient id="wallFront" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#FFFFFF" />
@@ -87,7 +87,7 @@ export default function CampusTicker() {
 
         {/* 3D Isometric Future AI Lab Pavilion (Right) */}
         <div className="future-arch" style={{ bottom: '24px', right: '16px' }}>
-          <svg width="100" height="92" viewBox="0 0 132 122" fill="none">
+          <svg className="w-[82px] h-[74px] sm:w-[100px] sm:h-[92px]" viewBox="0 0 132 122" fill="none">
             <defs>
               <linearGradient id="labFront" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#1E5F54" />

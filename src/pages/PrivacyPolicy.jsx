@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-[#d8d3f0] text-lg max-w-2xl leading-relaxed">
-            How Tapasya AI collects, uses, and protects information when we work with students, schools, and visitors to this website.
+            How TAPASYA AI collects, uses, and protects information when we work with students, schools, and visitors to this website.
           </p>
         </div>
       </header>
@@ -43,7 +43,7 @@ export default function PrivacyPolicy() {
               <span className="text-purple tabular-nums">01</span> Who we are
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              Tapasya AI (&quot;Tapasya AI,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) is an EdTech initiative that
+              TAPASYA AI (&quot;TAPASYA AI,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) is an EdTech initiative that
               teaches practical artificial intelligence skills to school students, through
               free introductory workshops and a paid monthly skills program delivered in
               partnership with schools. This policy explains how we handle information
@@ -118,7 +118,7 @@ export default function PrivacyPolicy() {
               <span className="text-purple tabular-nums">05</span> School partnership and MOU information
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              When a school partners with Tapasya AI, we display the school's name, logo, and
+              When a school partners with TAPASYA AI, we display the school's name, logo, and
               partnership status in our &quot;School Collaborations&quot; section, as agreed with the
               school as part of the partnership. Schools may request an update or removal of
               their listing at any time by contacting us using the details in Section 10.
@@ -190,7 +190,7 @@ export default function PrivacyPolicy() {
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose mb-4">For any privacy-related question, request, or concern, reach out to us directly:</p>
             <div className="bg-navy text-white rounded-xl p-8 max-w-prose mt-2 shadow-lg">
-              <h3 className="text-white text-lg font-bold mb-3">Tapasya AI &mdash; Privacy Enquiries</h3>
+              <h3 className="text-white text-lg font-bold mb-3">TAPASYA AI &mdash; Privacy Enquiries</h3>
               <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:tapasyaai01@gmail.com" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">tapasyaai01@gmail.com</a></p>
               <p className="text-[#cfd0e6] text-sm mt-4">We aim to respond to all privacy requests within a reasonable time, and no later than 30 days.</p>
             </div>
@@ -211,7 +211,7 @@ export default function PrivacyPolicy() {
       </main>
 
       <footer className="text-center text-sm text-[#5b5f78] py-12 px-6 border-t border-gray-100 max-w-3xl mx-auto">
-        Tapasya AI &mdash; Privacy Policy. This document is provided as a starting template and
+        TAPASYA AI &mdash; Privacy Policy. This document is provided as a starting template and
         should be reviewed by a qualified legal professional before publication, to ensure
         full compliance with applicable laws in your operating jurisdiction(s).
       </footer>

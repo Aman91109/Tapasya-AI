@@ -123,7 +123,7 @@ export default function Schools() {
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-            className="btn-secondary btn-partner-pulse flex-shrink-0"
+            className="btn-secondary flex-shrink-0"
           >
             Partner With Us
           </a>

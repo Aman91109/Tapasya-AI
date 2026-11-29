@@ -18,7 +18,7 @@ export default function TermsOfUse() {
             Terms of Use
           </h1>
           <p className="text-[#d8d3f0] text-lg max-w-2xl leading-relaxed">
-            The rules and conditions that govern your use of the Tapasya AI website and participation in our workshops and programs.
+            The rules and conditions that govern your use of the TAPASYA AI website and participation in our workshops and programs.
           </p>
         </div>
       </header>
@@ -30,7 +30,7 @@ export default function TermsOfUse() {
 
         <div className="bg-[#f7f5fd] border-l-4 border-purple p-5 rounded-r-md text-[#1a2568] text-base mb-10">
           <strong className="text-navy">Plain-language summary:</strong> by using this website or enrolling in a
-          Tapasya AI workshop or program, you agree to these terms. Our programs are
+          TAPASYA AI workshop or program, you agree to these terms. Our programs are
           designed for school students and delivered through partner schools, so several
           sections below deal specifically with school partnerships, minors, and payment
           for the paid monthly program.
@@ -64,10 +64,10 @@ export default function TermsOfUse() {
               <span className="text-purple tabular-nums">01</span> Acceptance of these terms
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              These Terms of Use (&quot;Terms&quot;) govern your access to and use of the Tapasya AI
+              These Terms of Use (&quot;Terms&quot;) govern your access to and use of the TAPASYA AI
               website, and your participation in any workshop, session, or program we
               deliver (&quot;Services&quot;). By visiting this website, submitting an enquiry, or
-              participating in a Tapasya AI program, you agree to be bound by these Terms.
+              participating in a TAPASYA AI program, you agree to be bound by these Terms.
               If you are accessing our Services on behalf of a school or organization, you
               confirm you have the authority to accept these Terms on that school's behalf.
             </p>
@@ -89,7 +89,7 @@ export default function TermsOfUse() {
             <h2 className="text-xl font-heading font-bold text-navy pb-3 mb-4 border-b border-gray-100 flex items-center gap-2">
               <span className="text-purple tabular-nums">03</span> Description of our services
             </h2>
-            <p className="text-gray-700 leading-relaxed max-w-prose mb-3">Tapasya AI provides practical AI-skills education to school students through:</p>
+            <p className="text-gray-700 leading-relaxed max-w-prose mb-3">TAPASYA AI provides practical AI-skills education to school students through:</p>
             <ul className="list-disc pl-5 text-gray-700 leading-relaxed space-y-2 max-w-prose mb-4">
               <li><strong className="text-navy font-semibold">A free introductory workshop</strong> &mdash; a one-day, on-site session offered to a school at no cost, intended to introduce our teaching approach.</li>
               <li><strong className="text-navy font-semibold">A paid monthly program</strong> &mdash; four sessions per month combining theory and hands-on practice, delivered under a partnership agreement with the school.</li>
@@ -134,7 +134,7 @@ export default function TermsOfUse() {
               <li>Attempt to gain unauthorized access to any part of the website or its underlying systems.</li>
               <li>Use the website to transmit harmful code, spam, or unlawful content.</li>
               <li>Scrape, copy, or republish substantial parts of the website's content without permission.</li>
-              <li>Impersonate any person or organization, or misrepresent your affiliation with a school or Tapasya AI.</li>
+              <li>Impersonate any person or organization, or misrepresent your affiliation with a school or TAPASYA AI.</li>
               <li>Use the contact or enquiry form for purposes unrelated to a genuine question about our Services.</li>
             </ul>
           </section>
@@ -144,8 +144,8 @@ export default function TermsOfUse() {
               <span className="text-purple tabular-nums">07</span> Intellectual property
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              The Tapasya AI name, logo, website design, session curriculum, and all original
-              text, graphics, and materials on this website are the property of Tapasya AI
+              The TAPASYA AI name, logo, website design, session curriculum, and all original
+              text, graphics, and materials on this website are the property of TAPASYA AI
               unless otherwise stated, and are protected by applicable intellectual property
               laws. You may view and share pages of this website for personal,
               non-commercial purposes, but you may not reproduce, modify, or distribute our
@@ -194,7 +194,7 @@ export default function TermsOfUse() {
               <span className="text-purple tabular-nums">11</span> Limitation of liability
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              To the fullest extent permitted by applicable law, Tapasya AI shall not be
+              To the fullest extent permitted by applicable law, TAPASYA AI shall not be
               liable for any indirect, incidental, or consequential damages arising out of
               your use of this website or participation in our Services. Nothing in these
               Terms limits any liability that cannot be excluded or limited under applicable
@@ -207,7 +207,7 @@ export default function TermsOfUse() {
               <span className="text-purple tabular-nums">12</span> Indemnification
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose">
-              You agree to indemnify and hold Tapasya AI harmless from any claim or demand,
+              You agree to indemnify and hold TAPASYA AI harmless from any claim or demand,
               including reasonable legal fees, arising out of your misuse of this website or
               your violation of these Terms.
             </p>
@@ -255,7 +255,7 @@ export default function TermsOfUse() {
             </h2>
             <p className="text-gray-700 leading-relaxed max-w-prose mb-4">For any question about these Terms, reach out to us directly:</p>
             <div className="bg-navy text-white rounded-xl p-8 max-w-prose mt-2 shadow-lg">
-              <h3 className="text-white text-lg font-bold mb-3">Tapasya AI &mdash; General Enquiries</h3>
+              <h3 className="text-white text-lg font-bold mb-3">TAPASYA AI &mdash; General Enquiries</h3>
               <p className="text-[#cfd0e6] mb-2">Email: <a href="mailto:tapasyaai01@gmail.com" className="text-[#b79cf0] hover:text-white transition-colors underline underline-offset-2">tapasyaai01@gmail.com</a></p>
             </div>
           </section>
@@ -263,7 +263,7 @@ export default function TermsOfUse() {
       </main>
 
       <footer className="text-center text-sm text-[#5b5f78] py-12 px-6 border-t border-gray-100 max-w-3xl mx-auto">
-        Tapasya AI &mdash; Terms of Use. This document is provided as a starting template and
+        TAPASYA AI &mdash; Terms of Use. This document is provided as a starting template and
         should be reviewed by a qualified legal professional before publication, to ensure
         full compliance with applicable laws in your operating jurisdiction(s).
       </footer>

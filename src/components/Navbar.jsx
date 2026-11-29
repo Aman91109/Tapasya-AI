@@ -55,42 +55,27 @@ export default function Navbar() {
               : 'bg-[#FAFAF7]/80 backdrop-blur-md border-b border-[#E4E2DC]/60'
           }`}
         >
-          {/* Concept 1: Crystal Emblem + Precision AI Pill Lockup */}
+          {/* Brand Lockup */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
-            className="flex items-center gap-3 group"
-            aria-label="Tapasya AI Home"
+            className="flex items-center gap-2.5 group"
+            aria-label="TAPASYA AI Home"
           >
-            <motion.span
-              animate={{
-                scale: [1, 1.05, 1],
-                boxShadow: [
-                  'inset 0 1.5px 0 rgba(255,255,255,1), 0 6px 16px rgba(20,69,61,0.14)',
-                  'inset 0 1.5px 0 rgba(255,255,255,1), 0 8px 24px rgba(20,69,61,0.28)',
-                  'inset 0 1.5px 0 rgba(255,255,255,1), 0 6px 16px rgba(20,69,61,0.14)',
-                ],
-              }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              whileHover={{ rotate: 8, scale: 1.1 }}
-              className="relative overflow-hidden w-11 h-11 rounded-xl flex items-center justify-center"
+            <span
+              className="relative overflow-hidden w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
               style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(237,245,242,0.68) 100%)',
-                border: '1px solid rgba(255,255,255,0.95)',
-                backdropFilter: 'blur(16px)',
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(237,245,242,0.8) 100%)',
+                border: '1px solid rgba(20,69,61,0.16)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,1), 0 4px 12px rgba(20,69,61,0.1)',
               }}
             >
-              <BrandMark className="w-7 h-7 text-[#14453D] transition-transform duration-300 group-hover:scale-110" />
-            </motion.span>
-            <span className="flex items-center gap-1.5 font-heading font-bold text-[#141413] text-xl tracking-tight">
-              Tapasya
+              <BrandMark className="w-6 h-6 text-[#14453D]" />
+            </span>
+            <span className="flex items-center gap-1.5 font-heading font-bold text-[#141413] text-lg sm:text-xl tracking-wide">
+              TAPASYA
               <span
-                className="text-xs font-heading font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md text-[#14453D]"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(237,245,242,0.95), rgba(255,255,255,0.8))',
-                  border: '1px solid rgba(20,69,61,0.22)',
-                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 6px rgba(20,69,61,0.08)',
-                }}
+                className="text-[11px] font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-md text-[#14453D] bg-[#EDF5F2] border border-[#C7DED5]"
               >
                 AI
               </span>
@@ -123,9 +108,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
-              className="hidden sm:inline-flex btn-primary btn-partner-pulse text-sm py-2 px-5"
+              className="hidden sm:inline-flex btn-primary text-sm py-2 px-5"
             >
-              Partner With Us
+              Book Free Workshop
             </a>
             <button
               className="md:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-[#F2F0EA] transition-colors min-h-[44px] min-w-[44px] items-center justify-center"
