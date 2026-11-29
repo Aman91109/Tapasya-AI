@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from './Logo'
 
-const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in?utm_source=qr&bqrl=aTdubjR0bWt1ZWU='
+const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in/'
 const WHATSAPP_URL = 'https://wa.me/919508725672'
-const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb7VEom6mYPErMHmmV2y'
+const WHATSAPP_CHANNEL_URL = 'https://wa.me/channel/0029Vb7VEom6mYPErMHmmV2y'
 const EMAIL = 'tapasyaai01@gmail.com'
 const PHONE = '+91 95087 25672'
 
