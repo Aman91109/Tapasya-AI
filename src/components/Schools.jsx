@@ -88,7 +88,9 @@ export default function Schools() {
             >
               {schools.length}
             </span>
-            <span className="font-body text-sm font-medium text-[#141413]">Partnered Schools and Growing</span>
+            <span className="font-body text-sm font-medium text-[#141413]">
+              {schools.length === 1 ? 'Partnered Institution and Growing' : 'Partnered Schools and Growing'}
+            </span>
           </div>
         </motion.div>
 
@@ -97,7 +99,11 @@ export default function Schools() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+          className={
+            schools.length === 1
+              ? 'max-w-md mx-auto'
+              : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6'
+          }
         >
           {schools.map((school) => (
             <motion.article
