@@ -220,9 +220,39 @@ export default function Programs() {
                 <a
                   href={program.ctaHref}
                   onClick={(e) => { e.preventDefault(); document.querySelector(program.ctaHref)?.scrollIntoView({ behavior: 'smooth' }) }}
-                  className={program.highlight ? 'btn-primary justify-center w-full' : 'btn-secondary justify-center w-full'}
+                  className={`group/cta relative overflow-hidden w-full rounded-2xl px-6 py-3.5 font-heading font-semibold text-sm sm:text-base flex items-center justify-between transition-all duration-300 ${
+                    program.highlight
+                      ? 'text-white shadow-[0_12px_28px_rgba(20,69,61,0.26)] hover:shadow-[0_16px_34px_rgba(20,69,61,0.34)] hover:-translate-y-0.5'
+                      : 'text-[#14453D] bg-[#EDF5F2] hover:bg-[#14453D] hover:text-white border border-[#C7DED5] hover:border-[#14453D] shadow-sm hover:shadow-[0_12px_26px_rgba(20,69,61,0.2)] hover:-translate-y-0.5'
+                  }`}
+                  style={
+                    program.highlight
+                      ? {
+                          background: 'linear-gradient(135deg, #14453D 0%, #1E5F54 55%, #B85D28 125%)',
+                          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.24), 0 12px 28px rgba(20,69,61,0.26)',
+                        }
+                      : undefined
+                  }
                 >
-                  {program.cta}
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        program.highlight ? 'bg-amber-300' : 'bg-[#14453D] group-hover/cta:bg-emerald-300'
+                      } transition-colors`}
+                    />
+                    {program.cta}
+                  </span>
+                  <span
+                    className={`inline-flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 group-hover/cta:translate-x-1 ${
+                      program.highlight
+                        ? 'bg-white/15 text-white'
+                        : 'bg-white text-[#14453D] group-hover/cta:bg-white/15 group-hover/cta:text-white'
+                    }`}
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
                 </a>
               </div>
             </motion.div>

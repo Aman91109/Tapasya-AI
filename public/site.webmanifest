@@ -1,0 +1,17 @@
+{
+  "name": "TAPASYA AI — AI Education for Schools",
+  "short_name": "TAPASYA AI",
+  "description": "Practical, hands-on AI education for school students from Class 1 to Class 12 (ages 6–18) across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF7",
+  "theme_color": "#14453D",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

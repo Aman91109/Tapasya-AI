@@ -1,7 +1,15 @@
 import { useEffect } from 'react'
 import Logo from '../components/Logo'
+import { usePageSEO } from '../utils/seo'
 
 export default function TermsOfUse() {
+  usePageSEO({
+    title: 'Terms of Use — TAPASYA AI',
+    description:
+      'Terms and conditions governing the TAPASYA AI website, free school AI workshops, and monthly school partnership programs.',
+    path: '/terms',
+  })
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])

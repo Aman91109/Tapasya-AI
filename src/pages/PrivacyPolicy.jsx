@@ -1,7 +1,15 @@
 import Logo from '../components/Logo'
 import { useEffect } from 'react'
+import { usePageSEO } from '../utils/seo'
 
 export default function PrivacyPolicy() {
+  usePageSEO({
+    title: 'Privacy Policy — TAPASYA AI',
+    description:
+      'Learn how TAPASYA AI collects, uses, and protects student, school, and visitor information across our workshops and website.',
+    path: '/privacy',
+  })
+
   useEffect(() => {
     // Scroll to top when loaded
     window.scrollTo(0, 0)

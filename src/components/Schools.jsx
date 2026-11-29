@@ -123,9 +123,14 @@ export default function Schools() {
           <a
             href="#contact"
             onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-            className="btn-secondary flex-shrink-0"
+            className="group/btn inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white text-[#14453D] hover:bg-[#FDF3EC] hover:text-[#B85D28] font-heading font-semibold text-sm sm:text-base shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex-shrink-0"
           >
-            Partner With Us
+            <span>Partner With Us</span>
+            <span className="w-7 h-7 rounded-xl bg-[#EDF5F2] group-hover/btn:bg-[#F2D5C0]/60 flex items-center justify-center transition-transform duration-200 group-hover/btn:translate-x-0.5">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </span>
           </a>
         </motion.div>
       </div>

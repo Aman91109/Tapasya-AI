@@ -1,3 +1,4 @@
+import { usePageSEO } from '../utils/seo'
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Programs from '../components/Programs'
@@ -7,6 +8,13 @@ import Testimonials from '../components/Testimonials'
 import Contact from '../components/Contact'
 
 export default function Home() {
+  usePageSEO({
+    title: 'TAPASYA AI — Practical AI Education for Schools (Class 1 to Class 12)',
+    description:
+      'TAPASYA AI brings practical, hands-on AI education to schools across India for students aged 6–18 (Class 1 to Class 12). Book a free 1-day campus AI workshop today.',
+    path: '/',
+  })
+
   return (
     <main
       className="relative z-10"
