@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import BrandMark from './BrandMark'
+import Logo from './Logo'
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -207,18 +207,12 @@ export default function Footer() {
               className="inline-flex items-center gap-3 mb-4 group"
               aria-label="TAPASYA AI"
             >
-              <span
-                className="w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 bg-white/10 border border-emerald-300/25 shadow-lg"
-              >
-                <BrandMark className="w-7 h-7 text-emerald-300" />
-              </span>
-              <span className="flex items-center gap-1.5 font-heading font-bold text-white text-xl tracking-wide">
-                TAPASYA
-                <span
-                  className="text-xs font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-md text-emerald-200 bg-emerald-500/20 border border-emerald-400/30"
-                >
-                  AI
-                </span>
+              <Logo
+                variant="light"
+                className="w-10 h-10 transition-transform duration-300 group-hover:scale-105 flex-shrink-0"
+              />
+              <span className="font-heading font-bold text-white text-xl tracking-wide whitespace-nowrap">
+                TAPASYA <span className="text-emerald-300">AI</span>
               </span>
             </a>
             <p className="text-white/70 font-body text-sm leading-relaxed mb-5 max-w-sm">

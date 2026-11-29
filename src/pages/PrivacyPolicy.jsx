@@ -1,4 +1,4 @@
-import BrandMark from '../components/BrandMark'
+import Logo from '../components/Logo'
 import { useEffect } from 'react'
 
 export default function PrivacyPolicy() {
@@ -11,8 +11,8 @@ export default function PrivacyPolicy() {
     <div className="bg-white min-h-screen font-body text-[#1c2033]">
       <header className="bg-gradient-to-br from-navy via-[#150f3d] to-purple text-white pt-32 pb-16 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="flex items-center gap-2 font-bold tracking-wide text-sm text-[#c9bff0] mb-6">
-            <BrandMark />
+          <div className="flex items-center gap-2.5 font-bold tracking-wide text-sm text-white mb-6">
+            <Logo variant="light" className="w-8 h-8" />
             TAPASYA AI
           </div>
           <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-4">

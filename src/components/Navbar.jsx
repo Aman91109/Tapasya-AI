@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import BrandMark from './BrandMark'
+import Logo from './Logo'
 
 const navLinks = [
   { label: 'Home',      href: '#home' },
@@ -62,23 +62,9 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group"
             aria-label="TAPASYA AI Home"
           >
-            <span
-              className="relative overflow-hidden w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
-              style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(237,245,242,0.8) 100%)',
-                border: '1px solid rgba(20,69,61,0.16)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,1), 0 4px 12px rgba(20,69,61,0.1)',
-              }}
-            >
-              <BrandMark className="w-6 h-6 text-[#14453D]" />
-            </span>
-            <span className="flex items-center gap-1.5 font-heading font-bold text-[#141413] text-lg sm:text-xl tracking-wide">
-              TAPASYA
-              <span
-                className="text-[11px] font-heading font-bold uppercase tracking-wider px-2 py-0.5 rounded-md text-[#14453D] bg-[#EDF5F2] border border-[#C7DED5]"
-              >
-                AI
-              </span>
+            <Logo className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105 flex-shrink-0" />
+            <span className="font-heading font-bold text-[#141413] text-lg sm:text-xl tracking-wide whitespace-nowrap">
+              TAPASYA <span className="text-[#14453D]">AI</span>
             </span>
           </a>
 
