@@ -32,6 +32,14 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
   const handleNavClick = (href) => {
     setMenuOpen(false)
     const target = document.querySelector(href)
@@ -120,7 +128,7 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-black/55 backdrop-blur-sm z-[55] md:hidden"
               onClick={() => setMenuOpen(false)}
             />
             <motion.nav
@@ -128,7 +136,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-72 z-50 md:hidden flex flex-col p-6 pt-20 shadow-2xl"
+              className="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] z-[60] md:hidden flex flex-col p-5 shadow-2xl"
               style={{
                 background: 'rgba(250,250,247,0.98)',
                 backdropFilter: 'blur(24px)',
@@ -137,25 +145,50 @@ export default function Navbar() {
               }}
               aria-label="Mobile navigation"
             >
-              <div className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href) }}
-                    className="px-4 py-3 text-[#575652] hover:text-[#141413] font-body text-base font-medium rounded-xl hover:bg-[#F2F0EA] transition-all duration-200 min-h-[44px] flex items-center"
-                  >
-                    {link.label}
-                  </a>
-                ))}
+              {/* Drawer Top Bar with Back Arrow */}
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E4E2DC]">
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-[#14453D] bg-[#EDF5F2] border border-[#C7DED5] hover:bg-[#14453D] hover:text-white transition-colors font-heading font-semibold text-sm min-h-[44px]"
+                  aria-label="Go back and close menu"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                  Back
+                </button>
+                <span className="font-heading font-bold text-xs uppercase tracking-widest text-[#8A8882]">
+                  Menu
+                </span>
               </div>
-              <div className="mt-auto">
+
+              <div className="flex flex-col gap-1.5 overflow-y-auto">
+                {navLinks.map((link) => {
+                  const isActive = active === link.href
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => { e.preventDefault(); handleNavClick(link.href) }}
+                      className={`px-4 py-3 font-body text-base font-medium rounded-xl transition-all duration-200 min-h-[44px] flex items-center ${
+                        isActive
+                          ? 'text-[#14453D] bg-[#EDF5F2] font-semibold'
+                          : 'text-[#575652] hover:text-[#141413] hover:bg-[#F2F0EA]'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  )
+                })}
+              </div>
+              <div className="mt-auto pt-4 border-t border-[#E4E2DC]">
                 <a
                   href="#contact"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
                   className="btn-primary w-full justify-center"
                 >
-                  Partner With Us
+                  Book Free Workshop
                 </a>
               </div>
             </motion.nav>

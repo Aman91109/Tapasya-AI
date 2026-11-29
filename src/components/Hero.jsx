@@ -102,35 +102,35 @@ function NeuralCanvas() {
 
 const tracks = [
   {
-    id: 'explorers',
-    label: 'Grades 6–8',
-    title: 'AI Foundations & Logic',
+    id: 'spark',
+    label: 'Class 1–5',
+    title: 'AI Spark (Ages 6–10)',
     schedule: '4 Sessions / Month · Activity-Led',
-    outcome: 'Students demystify how everyday AI works through visual logic, interactive demos, and safe digital citizenship.',
-    modules: ['What Makes Machines Smart', 'Pattern Recognition Games', 'Prompt Craft & Responsible AI'],
+    outcome: 'Young learners discover AI through storytelling, visual pattern games, voice & drawing demos, and safe tech habits.',
+    modules: ['Pattern & Sorting Games', 'How Computers See & Hear', 'Creative AI Storytelling'],
+  },
+  {
+    id: 'explorers',
+    label: 'Class 6–8',
+    title: 'AI Explorers (Ages 11–13)',
+    schedule: '4 Sessions / Month · Visual Labs',
+    outcome: 'Students demystify how everyday AI works through visual ML models, prompt craft, and digital citizenship.',
+    modules: ['How AI Learns Patterns', 'Visual Classifier Mini-App', 'Prompt Craft & Safety'],
   },
   {
     id: 'builders',
-    label: 'Grades 9–10',
-    title: 'Python & Machine Learning',
-    schedule: '4 Sessions / Month · Hands-On Labs',
-    outcome: 'Learners write real Python scripts, train beginner ML classifiers, and connect AI concepts to CBSE/ICSE academics.',
-    modules: ['Python Logic & Data Thinking', 'Training Mini ML Models', 'Computer Vision Basics'],
-  },
-  {
-    id: 'innovators',
-    label: 'Grades 11–12',
-    title: 'Applied AI & Capstone Projects',
+    label: 'Class 9–12',
+    title: 'Python & Applied AI (Ages 14–18)',
     schedule: '4 Sessions / Month · Project Portfolio',
-    outcome: 'Senior students build portfolio-ready AI applications in NLP, vision, and ethics — preparing for university & tech careers.',
-    modules: ['NLP & LLM Workflows', 'Applied Computer Vision', 'Live Capstone Demo Day'],
+    outcome: 'Senior students write Python scripts, train ML & computer vision models, and ship capstone AI projects.',
+    modules: ['Python & ML Models', 'Computer Vision & NLP', 'Live Capstone Demo Day'],
   },
   {
     id: 'faculty',
     label: 'Faculty',
     title: 'Teacher AI Orientation',
     schedule: 'Campus Workshop · Zero Cost',
-    outcome: 'Empowers school teachers across subjects to integrate AI productivity tools and guide student curiosity responsibly.',
+    outcome: 'Empowers school teachers across Class 1–12 to integrate AI productivity tools and guide students responsibly.',
     modules: ['AI Classroom Assistants', 'Lesson Planning with AI', 'Academic Integrity & Safety'],
   },
 ]
@@ -138,7 +138,7 @@ const tracks = [
 const trustHighlights = [
   { metric: '6+ Schools', desc: 'Active MOU Partnerships' },
   { metric: '500+ Students', desc: 'Trained On-Campus' },
-  { metric: 'Grades 6–12', desc: 'Whole-School Coverage' },
+  { metric: 'Class 1–12', desc: 'Ages 6–18 Coverage' },
 ]
 
 export default function Hero() {
@@ -184,7 +184,7 @@ export default function Hero() {
             <p className="text-base sm:text-lg text-[#575652] mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-body">
               TAPASYA AI partners with forward-thinking schools to build campus-wide AI literacy
               — beginning with a free one-day introductory workshop and growing into a
-              structured monthly program for Grades 6–12 and faculty.
+              structured monthly program for Class 1 to Class 12 (ages 6+) and faculty.
             </p>
 
             {/* CTAs */}

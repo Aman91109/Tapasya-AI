@@ -310,7 +310,7 @@ export default function Contact() {
                   <textarea
                     id="message" name="message" rows={4}
                     value={form.message} onChange={handleChange}
-                    placeholder="Tell us about your school — grade levels, student count, goals..."
+                    placeholder="Tell us about your school — classes (Class 1–12), student count, goals..."
                     className="water-input resize-none"
                   />
                 </div>

@@ -33,7 +33,7 @@ export default function SupportWidget() {
       if (lowerInput.includes('workshop') || lowerInput.includes('free')) {
         botResponse = "We offer zero-cost introductory workshops for schools — a full day of AI education with no commitment. Book one via the Contact section!"
       } else if (lowerInput.includes('program') || lowerInput.includes('course') || lowerInput.includes('pricing')) {
-        botResponse = "Our monthly AI program delivers 4 structured sessions/month for students aged 14–18. We partner via a formal MOU with school management."
+        botResponse = "Our monthly AI program delivers 4 structured sessions/month for students from Class 1 to Class 12 (ages 6–18). We partner via a formal MOU with school management."
       } else if (
         lowerInput.includes('contact') ||
         lowerInput.includes('phone') ||

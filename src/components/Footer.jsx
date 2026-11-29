@@ -13,9 +13,9 @@ const quickLinks = [
 
 const programLinks = [
   { label: 'Free 1-Day Workshop', href: '#programs' },
-  { label: 'Grades 6–8 · Explorers', href: '#programs' },
-  { label: 'Grades 9–10 · Builders', href: '#programs' },
-  { label: 'Grades 11–12 · Innovators', href: '#programs' },
+  { label: 'Class 1–5 · AI Spark (Ages 6+)', href: '#programs' },
+  { label: 'Class 6–8 · AI Explorers', href: '#programs' },
+  { label: 'Class 9–12 · Builders & Innovators', href: '#programs' },
   { label: 'School MOU Process', href: '#contact' },
 ]
 
@@ -221,7 +221,7 @@ export default function Footer() {
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-body text-emerald-200 mb-5">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Grades 6–12 · Hands-On AI Labs
+              Class 1–12 · Ages 6+ · Hands-On AI Labs
             </div>
             {/* Social links */}
             <div className="flex gap-2.5">

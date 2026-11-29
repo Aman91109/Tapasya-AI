@@ -52,7 +52,7 @@ const pillars = [
       </svg>
     ),
     title: 'Whole-School Curriculum',
-    description: 'From machine learning fundamentals and computer vision to AI ethics and real-world project building — tailored by grade level for ages 11–18 and faculty.',
+    description: 'From playful visual AI for Class 1–5 to Python, computer vision, and AI ethics for senior students — tailored for ages 6–18 (Class 1 to Class 12) and faculty.',
     accent: 'from-[#B85D28] to-[#D97706]',
   },
   {
@@ -107,7 +107,7 @@ export default function About() {
           <motion.p variants={itemVariants} className="text-[#575652] max-w-2xl mx-auto text-base sm:text-lg font-body leading-relaxed">
             TAPASYA AI was founded on a simple belief: that AI literacy should begin
             in school, not after college. We partner directly with school management
-            to bring rigorous, practical AI education to students aged 14–18.
+            to bring engaging, age-appropriate AI education to students aged 6–18 (Class 1 to Class 12).
           </motion.p>
         </motion.div>
 
