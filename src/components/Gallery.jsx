@@ -130,7 +130,7 @@ export default function Gallery() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10"
+          className="text-center mb-7 sm:mb-8"
         >
           <p className="section-label mb-3">Our Sessions</p>
           <h2 className="section-heading mb-4">
@@ -143,7 +143,7 @@ export default function Gallery() {
         </motion.div>
 
         {/* Filter Chips */}
-        <div className="flex flex-wrap gap-2 justify-center mb-10">
+        <div className="flex flex-wrap gap-2 justify-center mb-7 sm:mb-8">
           {schools.map((school) => (
             <button
               key={school}

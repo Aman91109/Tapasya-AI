@@ -148,7 +148,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100vh-2rem)] flex items-center overflow-hidden bg-transparent pt-28 pb-16 sm:pt-32 sm:pb-24"
+      className="relative overflow-hidden bg-transparent pt-24 pb-10 sm:pt-28 sm:pb-12 md:pt-28 md:pb-14 lg:pt-32 lg:pb-16"
       aria-label="Hero section"
     >
       {/* Subtle Neural Background */}
@@ -158,22 +158,22 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 container-max px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left: Executive Pitch */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: 'easeOut' }}
-            className="lg:col-span-7 text-center lg:text-left"
+            className="md:col-span-7 text-center md:text-left"
           >
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 text-[#14453D] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6 bg-[#EDF5F2] border border-[#C7DED5]">
+            <div className="inline-flex items-center gap-2 text-[#14453D] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5 bg-[#EDF5F2] border border-[#C7DED5]">
               <span className="w-2 h-2 bg-[#B85D28] rounded-full" />
               TAPASYA AI · Whole-School AI Education (NEP 2020)
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.75rem] font-heading font-bold text-[#141413] mb-5 leading-[1.1] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-[2.65rem] lg:text-5xl xl:text-[3.65rem] font-heading font-bold text-[#141413] mb-4 leading-[1.12] tracking-tight">
               Bringing Practical AI Education to{' '}
               <span className="water-gradient-text">
                 Every School Classroom
@@ -181,18 +181,18 @@ export default function Hero() {
             </h1>
 
             {/* Subheadline */}
-            <p className="text-base sm:text-lg text-[#575652] mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-body">
+            <p className="text-sm sm:text-base lg:text-lg text-[#575652] mb-6 sm:mb-7 max-w-2xl mx-auto md:mx-0 leading-relaxed font-body">
               TAPASYA AI partners with forward-thinking schools to build campus-wide AI literacy
               — beginning with a free one-day introductory workshop and growing into a
               structured monthly program for Class 1 to Class 12 (ages 6+) and faculty.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start items-center mb-10">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start items-center mb-7 sm:mb-8">
               <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="btn-primary text-sm sm:text-base px-7 py-3.5 w-full sm:w-auto justify-center"
+                className="btn-primary text-sm sm:text-base px-6 py-3 sm:px-7 sm:py-3.5 w-full sm:w-auto justify-center"
               >
                 Book a Free School Workshop
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -202,18 +202,18 @@ export default function Hero() {
               <a
                 href="#programs"
                 onClick={(e) => { e.preventDefault(); document.querySelector('#programs')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="btn-secondary text-sm sm:text-base px-7 py-3.5 w-full sm:w-auto justify-center"
+                className="btn-secondary text-sm sm:text-base px-6 py-3 sm:px-7 sm:py-3.5 w-full sm:w-auto justify-center"
               >
                 Explore School Curriculum
               </a>
             </div>
 
             {/* Trust Strip */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-[#E4E2DC] max-w-xl mx-auto lg:mx-0">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-[#E4E2DC] max-w-xl mx-auto md:mx-0">
               {trustHighlights.map((item) => (
                 <div key={item.metric}>
-                  <p className="font-heading font-bold text-lg sm:text-xl text-[#14453D]">{item.metric}</p>
-                  <p className="font-body text-xs text-[#575652] mt-0.5">{item.desc}</p>
+                  <p className="font-heading font-bold text-base sm:text-lg lg:text-xl text-[#14453D]">{item.metric}</p>
+                  <p className="font-body text-[11px] sm:text-xs text-[#575652] mt-0.5">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -224,7 +224,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
-            className="lg:col-span-5"
+            className="md:col-span-5"
           >
             <div className="water-card rounded-3xl p-5 sm:p-6">
               {/* Top session preview banner */}

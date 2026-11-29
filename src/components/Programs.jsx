@@ -140,7 +140,7 @@ export default function Programs() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-10"
         >
           <p className="section-label mb-3">Our Programs</p>
           <h2 className="section-heading mb-4">
@@ -153,7 +153,7 @@ export default function Programs() {
         </motion.div>
 
         {/* 3-Step School Onboarding Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mb-8 sm:mb-10">
           {roadmapSteps.map((item) => (
             <div
               key={item.step}
@@ -175,7 +175,7 @@ export default function Programs() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-14"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto mb-10 sm:mb-12"
         >
           {programs.map((program) => (
             <motion.div

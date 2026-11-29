@@ -51,7 +51,7 @@ export default function Testimonials() {
 
   return (
     <section id="testimonials" className="section-padding relative overflow-hidden" aria-label="Testimonials">
-      <div className="container-max relative z-10 mb-10">
+      <div className="container-max relative z-10 mb-7 sm:mb-8">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}

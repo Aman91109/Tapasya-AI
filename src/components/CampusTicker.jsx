@@ -5,8 +5,8 @@ export default function CampusTicker() {
       aria-hidden="true"
     >
       <div
-        className="campus-scene"
-        style={{ height: '132px', marginBottom: 0, borderBottom: 'none' }}
+        className="campus-scene !h-[104px] sm:!h-[132px]"
+        style={{ marginBottom: 0, borderBottom: 'none' }}
       >
         {/* Drifting Clouds */}
         <div className="campus-cloud hidden sm:block" style={{ top: '12px' }}>

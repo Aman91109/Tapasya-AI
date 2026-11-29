@@ -153,7 +153,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative z-10 overflow-hidden text-white pb-36 border-t border-[#1F4E45]"
+      className="relative z-10 overflow-hidden text-white pb-28 sm:pb-36 border-t border-[#1F4E45]"
       style={{
         background: 'linear-gradient(160deg, #071916 0%, #0D2D27 52%, #071714 100%)',
       }}

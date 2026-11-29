@@ -68,7 +68,7 @@ export default function Schools() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-10"
         >
           <p className="section-label mb-3">Our Partners</p>
           <h2 className="section-heading mb-4">
@@ -153,7 +153,7 @@ export default function Schools() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-16 water-card rounded-3xl p-6 sm:p-8 lg:p-10"
+          className="mt-10 sm:mt-12 water-card rounded-3xl p-6 sm:p-8 lg:p-10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left: What Every Partner School Receives */}

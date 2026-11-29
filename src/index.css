@@ -159,12 +159,12 @@
      TYPOGRAPHY
   —————————————————————————————————————— */
   .section-heading {
-    @apply text-4xl md:text-5xl font-heading font-bold leading-tight;
+    @apply text-3xl sm:text-4xl md:text-5xl font-heading font-bold leading-tight;
     color: #141413;
   }
 
   .section-subheading {
-    @apply text-3xl md:text-4xl font-heading font-bold;
+    @apply text-2xl sm:text-3xl md:text-4xl font-heading font-bold;
     color: #141413;
   }
 
@@ -190,7 +190,7 @@
   }
 
   .section-padding {
-    @apply py-20 px-4 sm:px-6 lg:px-8;
+    @apply py-10 sm:py-12 lg:py-14 px-4 sm:px-6 lg:px-8;
   }
 
   .container-max {

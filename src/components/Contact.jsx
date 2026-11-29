@@ -160,7 +160,7 @@ export default function Contact() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-14"
+          className="text-center mb-8 sm:mb-10"
         >
           <p className="section-label mb-3">Get In Touch</p>
           <h2 className="section-heading mb-4">
@@ -173,13 +173,13 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 sm:gap-8 max-w-5xl mx-auto">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-2 flex flex-col gap-5"
+            className="md:col-span-2 flex flex-col gap-5"
           >
             {/* Contact Details Card */}
             <div className="water-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
@@ -237,7 +237,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-3"
+            className="md:col-span-3"
           >
             {submitted ? (
               <div className="water-card rounded-2xl p-6 sm:p-10 flex flex-col items-center justify-center text-center h-full min-h-[320px] sm:min-h-[400px]">

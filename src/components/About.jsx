@@ -95,7 +95,7 @@ export default function About() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-12"
         >
           <motion.p variants={itemVariants} className="section-label mb-3">
             Who We Are
@@ -116,7 +116,7 @@ export default function About() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16"
+          className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12"
         >
           {pillars.map((pillar) => (
             <motion.div

@@ -213,7 +213,7 @@ export default function SupportWidget() {
   }
 
   return (
-    <div className="fixed bottom-36 right-5 z-50 flex flex-col items-end gap-3 font-body">
+    <div className="fixed bottom-28 sm:bottom-36 right-4 sm:right-5 z-50 flex flex-col items-end gap-3 font-body">
       {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
