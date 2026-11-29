@@ -8,10 +8,11 @@ function NeuralCanvas() {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
-    let animId
+    let animId = null
+    let isVisible = true
     let nodes = []
     const mouse = { x: null, y: null }
-    const NODE_COUNT = 45
+    const NODE_COUNT = 34
 
     const resize = () => {
       canvas.width = canvas.offsetWidth
@@ -26,6 +27,7 @@ function NeuralCanvas() {
     }
 
     const onMouseMove = (e) => {
+      if (!isVisible) return
       const rect = canvas.getBoundingClientRect()
       mouse.x = e.clientX - rect.left
       mouse.y = e.clientY - rect.top
@@ -36,11 +38,15 @@ function NeuralCanvas() {
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('mousemove', onMouseMove, { passive: true })
     window.addEventListener('mouseleave', onMouseLeave)
 
     const draw = () => {
+      if (!isVisible) {
+        animId = null
+        return
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       nodes.forEach((n) => {
@@ -88,9 +94,19 @@ function NeuralCanvas() {
       animId = requestAnimationFrame(draw)
     }
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+        if (isVisible && animId === null) draw()
+      },
+      { threshold: 0.05 }
+    )
+    observer.observe(canvas)
+
     draw()
     return () => {
-      cancelAnimationFrame(animId)
+      observer.disconnect()
+      if (animId !== null) cancelAnimationFrame(animId)
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseleave', onMouseLeave)
@@ -232,6 +248,8 @@ export default function Hero() {
                 <img
                   src="/gallery/session-5.jpg"
                   alt="TAPASYA AI instructor teaching students on campus"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-44 sm:h-48 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-[#141413]/20 to-transparent flex items-end justify-between p-4">

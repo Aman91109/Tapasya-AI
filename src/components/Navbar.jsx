@@ -17,17 +17,31 @@ export default function Navbar() {
   const [active, setActive]       = useState('#home')
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-      const sections = navLinks.map((l) => l.href)
+    let ticking = false
+    const sections = navLinks.map((l) => l.href)
+
+    const updateNav = () => {
+      ticking = false
+      const isScrolled = window.scrollY > 20
+      setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev))
+
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.querySelector(sections[i])
         if (el && el.getBoundingClientRect().top <= 140) {
-          setActive(sections[i])
+          const nextHref = sections[i]
+          setActive((prev) => (prev !== nextHref ? nextHref : prev))
           break
         }
       }
     }
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true
+        window.requestAnimationFrame(updateNav)
+      }
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Logo from './Logo'
 
 const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in?utm_source=qr&bqrl=aTdubjR0bWt1ZWU='
 const WHATSAPP_URL = 'https://wa.me/919508725672'
@@ -227,11 +228,13 @@ export default function SupportWidget() {
             {/* Header */}
             <div className="text-white px-4 py-3.5 flex items-center justify-between flex-shrink-0 bg-[#14453D]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-white/15 border border-white/20">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
+                <motion.div
+                  animate={{ y: [0, -2, 0], rotate: [0, 4, -4, 0] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 border border-emerald-300/30 p-1.5"
+                >
+                  <Logo variant="light" className="w-full h-full" />
+                </motion.div>
                 <div>
                   <h3 className="font-heading font-semibold text-sm text-white">TAPASYA AI Assistant</h3>
                   <div className="flex items-center gap-1.5">
@@ -268,12 +271,22 @@ export default function SupportWidget() {
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-[#FAFAF7]">
               {messages.map((msg) => (
-                <div key={msg.id} className={`max-w-[88%] ${msg.sender === 'user' ? 'self-end' : 'self-start'}`}>
+                <div
+                  key={msg.id}
+                  className={`flex items-end gap-2 max-w-[92%] ${
+                    msg.sender === 'user' ? 'self-end justify-end' : 'self-start'
+                  }`}
+                >
+                  {msg.sender === 'bot' && (
+                    <div className="w-7 h-7 rounded-full bg-[#EDF5F2] border border-[#C7DED5] flex items-center justify-center flex-shrink-0 p-1 shadow-sm">
+                      <Logo className="w-full h-full" />
+                    </div>
+                  )}
                   <div
                     className={`p-3 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
                       msg.sender === 'user'
-                        ? 'text-white rounded-tr-none bg-[#14453D]'
-                        : 'text-[#141413] rounded-tl-none bg-white border border-[#E4E2DC] shadow-sm'
+                        ? 'text-white rounded-br-none bg-[#14453D]'
+                        : 'text-[#141413] rounded-bl-none bg-white border border-[#E4E2DC] shadow-sm'
                     }`}
                   >
                     {msg.text}
@@ -319,8 +332,15 @@ export default function SupportWidget() {
               ))}
 
               {isTyping && (
-                <div className="self-start max-w-[82%]">
-                  <div className="p-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 h-10 bg-white border border-[#E4E2DC]">
+                <div className="self-start flex items-end gap-2 max-w-[85%]">
+                  <motion.div
+                    animate={{ rotate: [0, 8, -8, 0] }}
+                    transition={{ duration: 0.9, repeat: Infinity }}
+                    className="w-7 h-7 rounded-full bg-[#EDF5F2] border border-[#C7DED5] flex items-center justify-center flex-shrink-0 p-1 shadow-sm"
+                  >
+                    <Logo className="w-full h-full" />
+                  </motion.div>
+                  <div className="p-3 rounded-2xl rounded-bl-none flex items-center gap-1.5 h-10 bg-white border border-[#E4E2DC]">
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" style={{ animationDelay: '-0.3s' }} />
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" style={{ animationDelay: '-0.15s' }} />
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" />
@@ -398,28 +418,49 @@ export default function SupportWidget() {
           </svg>
         </motion.a>
 
-        {/* Chat Button */}
+        {/* Chat Button with Animated TAPASYA AI Logo */}
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
-          whileHover={{ scale: 1.07 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-xl z-50 bg-[#14453D] border border-[#0D302A]"
+          animate={isOpen ? { y: 0 } : { y: [0, -4, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+          whileHover={{ scale: 1.09 }}
+          whileTap={{ scale: 0.94 }}
+          className="relative group w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-xl z-50 border border-[#1E5F54]"
           style={{
-            boxShadow: '0 8px 24px rgba(20,69,61,0.34), inset 0 1px 1px rgba(255,255,255,0.2)',
+            background: 'linear-gradient(145deg, #1A574D 0%, #0D302A 100%)',
+            boxShadow: '0 10px 26px rgba(20,69,61,0.38), inset 0 1px 1px rgba(255,255,255,0.22)',
           }}
           aria-label={isOpen ? 'Close chat' : 'Open TAPASYA AI chat'}
         >
           {!isOpen && (
-            <span className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#FAFAF7] z-20" />
+            <>
+              <motion.span
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                className="absolute -inset-1 rounded-full border border-dashed border-emerald-400/70 pointer-events-none"
+                aria-hidden="true"
+              />
+              <span className="hidden sm:block absolute right-16 px-3 py-1.5 rounded-lg bg-[#141413] text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-200 pointer-events-none shadow-lg">
+                Ask TAPASYA AI
+              </span>
+              <span className="absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#FAFAF7] z-20" />
+            </>
           )}
           {isOpen ? (
             <svg className="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg className="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-            </svg>
+            <motion.div
+              animate={{
+                rotate: [0, 6, -6, 0],
+                scale: [1, 1.07, 1],
+              }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-7 h-7 sm:w-8 sm:h-8 relative z-10 flex items-center justify-center"
+            >
+              <Logo variant="light" className="w-full h-full drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]" />
+            </motion.div>
           )}
         </motion.button>
       </div>

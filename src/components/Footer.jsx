@@ -76,9 +76,10 @@ function FooterAINeuralCanvas() {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
-    let animId
+    let animId = null
+    let isVisible = false
     let nodes = []
-    const NODE_COUNT = 34
+    const NODE_COUNT = 28
 
     const resize = () => {
       canvas.width = canvas.offsetWidth
@@ -94,9 +95,13 @@ function FooterAINeuralCanvas() {
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
 
     const draw = () => {
+      if (!isVisible) {
+        animId = null
+        return
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
       for (let i = 0; i < nodes.length; i++) {
@@ -133,9 +138,18 @@ function FooterAINeuralCanvas() {
       animId = requestAnimationFrame(draw)
     }
 
-    draw()
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting
+        if (isVisible && animId === null) draw()
+      },
+      { threshold: 0.05 }
+    )
+    observer.observe(canvas)
+
     return () => {
-      cancelAnimationFrame(animId)
+      observer.disconnect()
+      if (animId !== null) cancelAnimationFrame(animId)
       window.removeEventListener('resize', resize)
     }
   }, [])

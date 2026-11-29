@@ -1,11 +1,13 @@
+import { lazy, Suspense } from 'react'
 import { usePageSEO } from '../utils/seo'
 import Hero from '../components/Hero'
 import About from '../components/About'
-import Programs from '../components/Programs'
-import Gallery from '../components/Gallery'
-import Schools from '../components/Schools'
-import Testimonials from '../components/Testimonials'
-import Contact from '../components/Contact'
+
+const Programs = lazy(() => import('../components/Programs'))
+const Gallery = lazy(() => import('../components/Gallery'))
+const Schools = lazy(() => import('../components/Schools'))
+const Testimonials = lazy(() => import('../components/Testimonials'))
+const Contact = lazy(() => import('../components/Contact'))
 
 export default function Home() {
   usePageSEO({
@@ -30,12 +32,13 @@ export default function Home() {
     >
       <Hero />
       <About />
-      <Programs />
-      <Gallery />
-      <Schools />
-      <Testimonials />
-      <Contact />
+      <Suspense fallback={null}>
+        <Programs />
+        <Gallery />
+        <Schools />
+        <Testimonials />
+        <Contact />
+      </Suspense>
     </main>
   )
 }
-
