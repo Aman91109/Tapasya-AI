@@ -1,34 +1,44 @@
 [
   {
     "id": 1,
-    "name": "Mrs. Priya Sharma",
-    "role": "Principal",
-    "school": "Delhi Public School, Noida",
+    "name": "Raushan Kumar",
+    "school": "NIELIT",
     "quote": "TAPASYA AI didn't just run a workshop — they transformed how our students think about technology. The program is structured, credible, and remarkably well-suited for school audiences.",
-    "avatar": "https://ui-avatars.com/api/?name=Priya+Sharma&background=5B28C6&color=fff&size=80"
+    "avatar": "https://ui-avatars.com/api/?name=Raushan+Kumar&background=5B28C6&color=fff&size=80"
   },
   {
     "id": 2,
-    "name": "Mr. Rajesh Menon",
-    "role": "Vice Principal",
-    "school": "Ryan International School, Gurgaon",
+    "name": "Ashutosh Kumar",
+    "school": "NIELIT",
     "quote": "The free introductory workshop was so impactful that our management team unanimously agreed to the monthly program within the same week. Highly recommend for any forward-thinking school.",
-    "avatar": "https://ui-avatars.com/api/?name=Rajesh+Menon&background=0A1349&color=fff&size=80"
+    "avatar": "https://ui-avatars.com/api/?name=Ashutosh+Kumar&background=0A1349&color=fff&size=80"
   },
   {
     "id": 3,
-    "name": "Aanya Kapoor",
-    "role": "Student, Grade 11",
-    "school": "Amity International School, Noida",
+    "name": "Nishant",
+    "school": "NIELIT",
     "quote": "I built my first AI project in the third session! The instructors explain things in a way that actually makes sense, and I'm already thinking about AI for my college applications.",
-    "avatar": "https://ui-avatars.com/api/?name=Aanya+Kapoor&background=5B28C6&color=fff&size=80"
+    "avatar": "https://ui-avatars.com/api/?name=Nishant&background=5B28C6&color=fff&size=80"
   },
   {
     "id": 4,
-    "name": "Ms. Kavita Nair",
-    "role": "IT Coordinator",
-    "school": "St. Mary's Convent School, Lucknow",
+    "name": "Puja Kumari",
+    "school": "NIELIT",
     "quote": "The curriculum is current, practical, and designed by people who genuinely understand both AI and adolescent learners. Our students are more engaged than I've ever seen them in tech class.",
-    "avatar": "https://ui-avatars.com/api/?name=Kavita+Nair&background=0A1349&color=fff&size=80"
+    "avatar": "https://ui-avatars.com/api/?name=Puja+Kumari&background=0A1349&color=fff&size=80"
+  },
+  {
+    "id": 5,
+    "name": "Ajeet Singh",
+    "school": "NIELIT",
+    "quote": "Every session connects foundational concepts directly to hands-on exercises. Students walk away confident in writing logic, exploring computer vision, and building real AI mini-projects.",
+    "avatar": "https://ui-avatars.com/api/?name=Ajeet+Singh&background=5B28C6&color=fff&size=80"
+  },
+  {
+    "id": 6,
+    "name": "Ananya Verma",
+    "school": "NIELIT",
+    "quote": "Before joining the TAPASYA AI sessions, artificial intelligence felt complicated. Now I understand how models learn and even demonstrated my own working prototype in front of our class.",
+    "avatar": "https://ui-avatars.com/api/?name=Ananya+Verma&background=0A1349&color=fff&size=80"
   }
 ]

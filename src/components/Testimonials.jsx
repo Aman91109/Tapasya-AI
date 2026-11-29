@@ -18,9 +18,6 @@ function TestimonialCard({ item }) {
           >
             <path d="M10 8C6 8 3 11 3 15v9h9v-9H7c0-2.2 1.8-4 3-4V8zm16 0c-4 0-7 3-7 7v9h9v-9h-5c0-2.2 1.8-4 3-4V8z" />
           </svg>
-          <span className="text-[11px] font-heading font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EDF5F2] text-[#14453D] border border-[#C7DED5]">
-            {item.role}
-          </span>
         </div>
 
         <p className="text-[#141413] font-body text-sm sm:text-base leading-relaxed mb-6">
