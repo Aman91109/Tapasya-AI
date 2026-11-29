@@ -1,55 +1,215 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
+const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in?utm_source=qr&bqrl=aTdubjR0bWt1ZWU='
+const WHATSAPP_URL = 'https://wa.me/919508725672'
+const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb7VEom6mYPErMHmmV2y'
+const EMAIL = 'tapasyaai01@gmail.com'
+const PHONE = '+91 95087 25672'
+
+const quickPrompts = [
+  'Free Workshop',
+  'Class 1–12 & Ages',
+  'Syllabus & Topics',
+  'Lab Setup Needed?',
+  'MOU & Pricing',
+  'Contact & Links',
+]
+
+const KNOWLEDGE_BASE = [
+  {
+    keywords: ['hi', 'hello', 'hey', 'namaste', 'good morning', 'good afternoon', 'good evening'],
+    exactOnly: true,
+    reply:
+      'Namaste! Welcome to TAPASYA AI. Ask me anything about our free 1-day school AI workshop, Class 1–12 curriculum (ages 6+), MOU process, or direct contact links.',
+    actions: [
+      { label: 'Explore Programs', href: '#programs' },
+      { label: 'Book Free Workshop', href: '#contact' },
+    ],
+  },
+  {
+    keywords: ['workshop', 'free', 'demo', 'trial', 'introductory', 'one day', '1-day'],
+    reply:
+      'Our Free 1-Day Campus AI Workshop brings experienced instructors directly to your school at zero cost and zero commitment — covering live AI demos, fundamentals, and Q&A for students and faculty.',
+    actions: [
+      { label: 'Book Free Workshop', href: '#contact' },
+      { label: 'Chat on WhatsApp', href: WHATSAPP_URL, external: true },
+    ],
+  },
+  {
+    keywords: ['class', 'age', 'grade', '6', '1 to 12', '1-12', 'kid', 'child', 'primary', 'senior', 'student', 'eligibility'],
+    reply:
+      'TAPASYA AI teaches students starting from 6 years old across Class 1 to Class 12 (ages 6–18): Class 1–5 (AI Spark), Class 6–8 (AI Explorers), Class 9–10 (AI Builders), Class 11–12 (AI Innovators), plus Teacher Orientation.',
+    actions: [
+      { label: 'View Class-Wise Syllabus', href: '#programs' },
+      { label: 'See Hero Tracks', href: '#home' },
+    ],
+  },
+  {
+    keywords: ['syllabus', 'curriculum', 'topic', 'teach', 'learn', 'python', 'machine learning', 'ml', 'vision', 'nlp', 'project', 'ethics'],
+    reply:
+      'Our syllabus scales by age: visual pattern games & AI storytelling (Class 1–5), visual ML & digital safety (Class 6–8), Python & Computer Vision (Class 9–10), and NLP, LLMs & Capstone Projects (Class 11–12).',
+    actions: [
+      { label: 'Explore Curriculum', href: '#programs' },
+      { label: 'Request Syllabus', href: '#contact' },
+    ],
+  },
+  {
+    keywords: ['lab', 'computer', 'laptop', 'hardware', 'setup', 'infrastructure', 'equipment', 'internet'],
+    reply:
+      'Zero extra lab setup is needed! Class 1–5 uses interactive classroom activities & live demos, while senior classes run smoothly on standard existing school computers.',
+    actions: [
+      { label: 'School Readiness Details', href: '#schools' },
+      { label: 'Schedule a Call', href: '#contact' },
+    ],
+  },
+  {
+    keywords: ['mou', 'pricing', 'price', 'fee', 'cost', 'paid', 'charge', 'program', 'monthly', 'course', 'partnership', 'partner', 'join', 'collaborat'],
+    reply:
+      'We start with a free 1-day campus workshop first. Only when your school leadership is satisfied do we sign a formal MOU for our Monthly AI Program (4 structured sessions/month tailored to your school).',
+    actions: [
+      { label: 'Compare Programs', href: '#programs' },
+      { label: 'Request Fee & MOU Info', href: '#contact' },
+      { label: 'WhatsApp Team', href: WHATSAPP_URL, external: true },
+    ],
+  },
+  {
+    keywords: ['teacher', 'faculty', 'staff', 'principal', 'management', 'coordinator'],
+    reply:
+      'We offer a dedicated Teacher AI Orientation & co-teaching guide so faculty can use AI tools for lesson planning, academic integrity, and classroom support alongside our mentors.',
+    actions: [
+      { label: 'View Faculty Track', href: '#programs' },
+      { label: 'Principal FAQ', href: '#schools' },
+    ],
+  },
+  {
+    keywords: ['gallery', 'photo', 'image', 'session', 'impact', 'stat', 'proof', 'review', 'testimonial', 'feedback', 'school'],
+    reply:
+      'We have trained 1,000+ students across 200+ hands-on AI sessions with a 100% satisfaction rate. Browse real classroom photos and community feedback directly on the page!',
+    actions: [
+      { label: 'View Session Gallery', href: '#gallery' },
+      { label: 'Read Community Feedback', href: '#testimonials' },
+      { label: 'See Partner Schools', href: '#schools' },
+    ],
+  },
+  {
+    keywords: ['where', 'location', 'city', 'patna', 'bihar', 'india', 'address', 'visit'],
+    reply:
+      'TAPASYA AI is based in Patna, Bihar and partners with schools across India for on-campus workshops and monthly AI programs.',
+    actions: [
+      { label: 'Book Campus Visit', href: '#contact' },
+      { label: 'Chat on WhatsApp', href: WHATSAPP_URL, external: true },
+    ],
+  },
+  {
+    keywords: ['channel', 'whatsapp channel', 'update', 'community'],
+    reply:
+      'Join our official TAPASYA AI WhatsApp Channel for workshop highlights, student AI projects, and school announcements!',
+    actions: [
+      { label: 'Open WhatsApp Channel', href: WHATSAPP_CHANNEL_URL, external: true },
+      { label: 'WhatsApp Direct', href: WHATSAPP_URL, external: true },
+    ],
+  },
+  {
+    keywords: ['contact', 'phone', 'call', 'number', 'whatsapp', 'email', 'mail', 'gmail', 'instagram', 'insta', 'social', 'link', 'reach'],
+    reply: `Reach TAPASYA AI directly anytime:\n• Phone / WhatsApp: ${PHONE}\n• Email: ${EMAIL}\n• Instagram: @tapasyaai.in`,
+    actions: [
+      { label: 'WhatsApp Direct', href: WHATSAPP_URL, external: true },
+      { label: 'Send Email', href: `mailto:${EMAIL}`, external: true },
+      { label: 'Instagram', href: INSTAGRAM_URL, external: true },
+      { label: 'Contact Form', href: '#contact' },
+    ],
+  },
+  {
+    keywords: ['privacy', 'policy', 'terms', 'data', 'safe', 'security'],
+    reply:
+      'Student privacy and safe AI usage are core to TAPASYA AI. You can review our full Privacy Policy and Terms of Use directly below.',
+    actions: [
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Terms of Use', href: '/terms' },
+    ],
+  },
+]
+
+function getSmartReply(input) {
+  const normalized = input.toLowerCase().trim()
+  const words = normalized.split(/\s+/)
+
+  for (const entry of KNOWLEDGE_BASE) {
+    if (entry.exactOnly) {
+      if (entry.keywords.some((kw) => normalized === kw || words[0] === kw)) {
+        return { text: entry.reply, actions: entry.actions }
+      }
+      continue
+    }
+    if (entry.keywords.some((kw) => normalized.includes(kw))) {
+      return { text: entry.reply, actions: entry.actions }
+    }
+  }
+
+  return {
+    text: "Great question! I can help with our Free 1-Day Workshop, Class 1–12 AI curriculum (ages 6+), MOU pricing, or direct team contact. Use any quick link below to jump straight there:",
+    actions: [
+      { label: 'Explore Programs', href: '#programs' },
+      { label: 'Book Free Workshop', href: '#contact' },
+      { label: 'WhatsApp Us', href: WHATSAPP_URL, external: true },
+      { label: 'Email Us', href: `mailto:${EMAIL}`, external: true },
+    ],
+  }
+}
+
+const INITIAL_MESSAGES = [
+  {
+    id: 1,
+    text: "Hi! I'm the TAPASYA AI Assistant. Ask any question about Class 1–12 AI programs (ages 6+), free school workshops, or tap a quick topic below for instant answers & direct links.",
+    sender: 'bot',
+    actions: [
+      { label: 'Programs & Syllabus', href: '#programs' },
+      { label: 'Book Free Workshop', href: '#contact' },
+    ],
+  },
+]
+
 export default function SupportWidget() {
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      text: "Hi there! I'm the TAPASYA AI Assistant. How can I help you today? Ask me about our programs, workshops, or partner schools.",
-      sender: 'bot',
-    }
-  ])
+  const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [inputValue, setInputValue] = useState('')
-  const [isTyping, setIsTyping]     = useState(false)
+  const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef(null)
 
   const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   useEffect(() => { scrollToBottom() }, [messages, isTyping])
 
-  const handleSend = (e) => {
-    e.preventDefault()
-    if (!inputValue.trim()) return
+  const sendMessage = (text) => {
+    const trimmed = text.trim()
+    if (!trimmed || isTyping) return
 
-    const userMessage = { id: Date.now(), text: inputValue.trim(), sender: 'user' }
+    const userMessage = { id: Date.now(), text: trimmed, sender: 'user' }
     setMessages((prev) => [...prev, userMessage])
     setInputValue('')
     setIsTyping(true)
 
     setTimeout(() => {
-      const lowerInput = userMessage.text.toLowerCase()
-      let botResponse = "Thanks for your question! Please use the WhatsApp button at the bottom right to contact our team for detailed queries."
-
-      if (lowerInput.includes('workshop') || lowerInput.includes('free')) {
-        botResponse = "We offer zero-cost introductory workshops for schools — a full day of AI education with no commitment. Book one via the Contact section!"
-      } else if (lowerInput.includes('program') || lowerInput.includes('course') || lowerInput.includes('pricing')) {
-        botResponse = "Our monthly AI program delivers 4 structured sessions/month for students from Class 1 to Class 12 (ages 6–18). We partner via a formal MOU with school management."
-      } else if (
-        lowerInput.includes('contact') ||
-        lowerInput.includes('phone') ||
-        lowerInput.includes('whatsapp') ||
-        lowerInput.includes('email') ||
-        lowerInput.includes('instagram') ||
-        lowerInput.includes('social')
-      ) {
-        botResponse = "You can reach us on WhatsApp (+91 95087 25672), email (tapasyaai01@gmail.com), Instagram (@tapasyaai.in), or use the Contact form on this page!"
-      } else if (lowerInput.includes('partner') || lowerInput.includes('school')) {
-        botResponse = "We partner with 6+ schools across India! Check the 'Our Partners' section to see all our school collaborations."
-      }
-
-      setMessages((prev) => [...prev, { id: Date.now() + 1, text: botResponse, sender: 'bot' }])
+      const response = getSmartReply(trimmed)
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now() + 1, text: response.text, actions: response.actions, sender: 'bot' },
+      ])
       setIsTyping(false)
-    }, 1200)
+    }, 350)
+  }
+
+  const handleSend = (e) => {
+    e.preventDefault()
+    sendMessage(inputValue)
+  }
+
+  const handleActionClick = (action) => {
+    if (action.href.startsWith('#')) {
+      const target = document.querySelector(action.href)
+      if (target) target.scrollIntoView({ behavior: 'smooth' })
+      if (window.innerWidth < 640) setIsOpen(false)
+    }
   }
 
   return (
@@ -62,60 +222,105 @@ export default function SupportWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="w-[320px] max-w-[calc(100vw-3rem)] h-[450px] max-h-[80vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden mb-2 origin-bottom-right bg-white border border-[#CECCC4]"
+            className="w-[340px] sm:w-[360px] max-w-[calc(100vw-2.5rem)] h-[490px] max-h-[75vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden mb-2 origin-bottom-right bg-white border border-[#CECCC4]"
           >
             {/* Header */}
-            <div
-              className="text-white p-4 flex items-center justify-between flex-shrink-0 bg-[#14453D]"
-            >
+            <div className="text-white px-4 py-3.5 flex items-center justify-between flex-shrink-0 bg-[#14453D]">
               <div className="flex items-center gap-2.5">
-                <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center bg-white/15 border border-white/20"
-                >
+                <div className="w-8 h-8 rounded-full flex items-center justify-center bg-white/15 border border-white/20">
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-heading font-semibold text-sm text-white">TAPASYA AI Support</h3>
-                  <div className="flex items-center gap-1">
+                  <h3 className="font-heading font-semibold text-sm text-white">TAPASYA AI Assistant</h3>
+                  <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 bg-emerald-300 rounded-full" />
-                    <p className="text-white/75 text-xs">Always online</p>
+                    <p className="text-white/80 text-[11px]">Instant answers &amp; direct links</p>
                   </div>
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-white/75 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10"
-                aria-label="Close chat"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setMessages(INITIAL_MESSAGES)}
+                  className="text-white/75 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10"
+                  aria-label="Reset chat"
+                  title="Reset chat"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="text-white/75 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10"
+                  aria-label="Close chat"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             {/* Messages */}
-            <div
-              className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-[#FAFAF7]"
-            >
+            <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-[#FAFAF7]">
               {messages.map((msg) => (
-                <div key={msg.id} className={`max-w-[82%] ${msg.sender === 'user' ? 'self-end' : 'self-start'}`}>
+                <div key={msg.id} className={`max-w-[88%] ${msg.sender === 'user' ? 'self-end' : 'self-start'}`}>
                   <div
-                    className={`p-3 rounded-2xl text-sm leading-relaxed ${
-                      msg.sender === 'user' ? 'text-white rounded-tr-none bg-[#14453D]' : 'text-[#141413] rounded-tl-none bg-white border border-[#E4E2DC]'
+                    className={`p-3 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
+                      msg.sender === 'user'
+                        ? 'text-white rounded-tr-none bg-[#14453D]'
+                        : 'text-[#141413] rounded-tl-none bg-white border border-[#E4E2DC] shadow-sm'
                     }`}
                   >
                     {msg.text}
+                    {msg.actions && msg.actions.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2.5 pt-2.5 border-t border-[#E4E2DC]/80">
+                        {msg.actions.map((action) =>
+                          action.external ? (
+                            <a
+                              key={action.label}
+                              href={action.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold bg-[#EDF5F2] text-[#14453D] border border-[#C7DED5] hover:bg-[#14453D] hover:text-white transition-colors"
+                            >
+                              {action.label} ↗
+                            </a>
+                          ) : action.href.startsWith('#') ? (
+                            <a
+                              key={action.label}
+                              href={action.href}
+                              onClick={(e) => {
+                                e.preventDefault()
+                                handleActionClick(action)
+                              }}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold bg-[#FDF3EC] text-[#B85D28] border border-[#F2D5C0] hover:bg-[#B85D28] hover:text-white transition-colors"
+                            >
+                              {action.label} →
+                            </a>
+                          ) : (
+                            <a
+                              key={action.label}
+                              href={action.href}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-heading font-semibold bg-[#EDF5F2] text-[#14453D] border border-[#C7DED5] hover:bg-[#14453D] hover:text-white transition-colors"
+                            >
+                              {action.label} →
+                            </a>
+                          )
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
 
               {isTyping && (
                 <div className="self-start max-w-[82%]">
-                  <div
-                    className="p-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 h-10 bg-white border border-[#E4E2DC]"
-                  >
+                  <div className="p-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 h-10 bg-white border border-[#E4E2DC]">
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" style={{ animationDelay: '-0.3s' }} />
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" style={{ animationDelay: '-0.15s' }} />
                     <span className="w-1.5 h-1.5 bg-[#14453D] rounded-full animate-bounce" />
@@ -123,6 +328,21 @@ export default function SupportWidget() {
                 </div>
               )}
               <div ref={messagesEndRef} />
+            </div>
+
+            {/* Quick Question Chips */}
+            <div className="px-3 py-2 flex gap-1.5 overflow-x-auto border-t border-[#E4E2DC] bg-[#F7F6F1] flex-shrink-0">
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => sendMessage(prompt)}
+                  disabled={isTyping}
+                  className="px-2.5 py-1 rounded-full text-[11px] font-heading font-semibold whitespace-nowrap bg-white text-[#14453D] border border-[#CECCC4] hover:border-[#14453D] hover:bg-[#EDF5F2] transition-colors flex-shrink-0"
+                >
+                  {prompt}
+                </button>
+              ))}
             </div>
 
             {/* Input */}
@@ -134,7 +354,7 @@ export default function SupportWidget() {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Type your question..."
+                placeholder="Ask about workshops, classes, MOU..."
                 className="flex-1 rounded-xl px-3 py-2 text-sm text-[#141413] bg-[#FAFAF7] border border-[#CECCC4] focus:border-[#14453D] outline-none transition-all"
               />
               <button

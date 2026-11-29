@@ -26,10 +26,10 @@ function CountUp({ target, suffix = '', duration = 2000 }) {
 }
 
 const stats = [
-  { value: 6,   suffix: '+', label: 'Schools Partnered' },
-  { value: 500, suffix: '+', label: 'Students Trained' },
-  { value: 48,  suffix: '+', label: 'Sessions Conducted' },
-  { value: 97,  suffix: '%', label: 'Satisfaction Rate' },
+  { value: 1,    suffix: '',  label: 'School Partnered' },
+  { value: 1000, suffix: '+', label: 'Students Trained' },
+  { value: 200,  suffix: '+', label: 'Sessions Conducted' },
+  { value: 100,  suffix: '%', label: 'Satisfaction Rate' },
 ]
 
 const pillars = [

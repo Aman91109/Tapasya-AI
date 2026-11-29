@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>TAPASYA AI</ShortName>
+  <LongName>TAPASYA AI — Practical AI Education for Schools</LongName>
+  <Description>Explore TAPASYA AI school workshops and Class 1 to Class 12 AI education programs across India.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="64" height="64" type="image/png">https://tapasyaai.in/logo.png</Image>
+  <Url type="text/html" method="get" template="https://tapasyaai.in/?q={searchTerms}" />
+</OpenSearchDescription>

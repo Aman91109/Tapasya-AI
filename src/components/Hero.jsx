@@ -136,9 +136,9 @@ const tracks = [
 ]
 
 const trustHighlights = [
-  { metric: '6+ Schools', desc: 'Active MOU Partnerships' },
-  { metric: '500+ Students', desc: 'Trained On-Campus' },
-  { metric: 'Class 1–12', desc: 'Ages 6–18 Coverage' },
+  { metric: '1 School', desc: 'Active MOU Partnership' },
+  { metric: '1,000+ Students', desc: '200+ Sessions Conducted' },
+  { metric: 'Class 1–12', desc: 'Ages 6–18 · 100% Satisfaction' },
 ]
 
 export default function Hero() {
@@ -169,7 +169,7 @@ export default function Hero() {
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 text-[#14453D] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-6 bg-[#EDF5F2] border border-[#C7DED5]">
               <span className="w-2 h-2 bg-[#B85D28] rounded-full" />
-              Whole-School AI Education · NEP 2020 Aligned
+              TAPASYA AI · Whole-School AI Education (NEP 2020)
             </div>
 
             {/* Headline */}
