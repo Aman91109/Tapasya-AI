@@ -92,33 +92,49 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (loading) return
+
     const name = form.name.trim()
     const school = form.school.trim()
     const email = form.email.trim()
     const phone = form.phone.trim()
     const message = form.message.trim()
 
-    if (!name || !school || !email) {
-      setError('Please fill in your name, school name, and email address.')
+    if (!name || !school || !email || !phone) {
+      setError('Please fill in your name, school name, email address, and phone number.')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Please enter a valid email address.')
       return
     }
+    if (phone.replace(/\D/g, '').length < 10) {
+      setError('Please enter a valid 10-digit phone number.')
+      return
+    }
 
-    setLoading(true)
+    const submittedSnapshot = { name, school, email, phone, message }
     setError('')
+    setLoading(true)
+    // Optimistically show confirmation right away while FormSubmit processes in the background.
+    setForm(INITIAL_FORM)
+    setSubmitted(true)
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000)
+
     try {
       const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${CONTACT_EMAIL}`
       const res = await fetch(endpoint, {
         method: 'POST',
+        keepalive: true,
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name,
           school,
           email,
-          phone: phone || 'Not provided',
+          phone,
           message: message || 'No message provided',
           _subject: `New Partnership Inquiry: ${school} (${name})`,
           _replyto: email,
@@ -142,18 +158,18 @@ export default function Contact() {
         }
         throw new Error(serverMsg || 'Failed to send inquiry')
       }
-
       clearFormDraft()
       trackEvent('contact_form_submitted', { school_name: school })
-      setForm(INITIAL_FORM)
-      setSubmitted(true)
     } catch (err) {
+      setForm(submittedSnapshot)
+      setSubmitted(false)
       setError(
-        err instanceof Error && err.message && err.message !== 'Failed to fetch' && err.message !== 'Failed to send inquiry'
+        err instanceof Error && err.message && err.message !== 'Failed to fetch' && err.message !== 'Failed to send inquiry' && err.name !== 'AbortError'
           ? err.message
           : `Could not send your message right now. Please email ${CONTACT_EMAIL} or contact us on WhatsApp.`
       )
     } finally {
+      window.clearTimeout(timeoutId)
       setLoading(false)
     }
   }
@@ -306,9 +322,9 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="phone" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Phone Number</label>
+                    <label htmlFor="phone" className="block text-[#575652] text-xs font-body font-semibold mb-1.5">Phone Number *</label>
                     <input
-                      id="phone" name="phone" type="tel" autoComplete="tel"
+                      id="phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel"
                       value={form.phone} onChange={handleChange}
                       placeholder="+91 XXXXX XXXXX"
                       className="water-input"
