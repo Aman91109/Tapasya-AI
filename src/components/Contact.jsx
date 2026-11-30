@@ -1,7 +1,9 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { loadFormDraft, saveFormDraft, clearFormDraft, trackEvent } from '../utils/cookies'
 
 const CONTACT_EMAIL = 'tapasyaai01@gmail.com'
+// const CONTACT_EMAIL = 'raushankumar.rashu@gmail.com'
 const INSTAGRAM_URL = 'https://www.instagram.com/tapasyaai.in/'
 const INITIAL_FORM = { name: '', school: '', email: '', phone: '', message: '' }
 
@@ -62,10 +64,16 @@ const contactInfo = [
 export default function Contact() {
   const ref    = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [form, setForm] = useState(INITIAL_FORM)
+  const [form, setForm] = useState(() => loadFormDraft() || INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading]     = useState(false)
   const [error, setError]         = useState('')
+
+  useEffect(() => {
+    if (!submitted) {
+      saveFormDraft(form)
+    }
+  }, [form, submitted])
 
   const handleChange = (e) => {
     if (error) setError('')
@@ -135,6 +143,8 @@ export default function Contact() {
         throw new Error(serverMsg || 'Failed to send inquiry')
       }
 
+      clearFormDraft()
+      trackEvent('contact_form_submitted', { school_name: school })
       setForm(INITIAL_FORM)
       setSubmitted(true)
     } catch (err) {

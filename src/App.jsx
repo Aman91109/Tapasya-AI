@@ -6,6 +6,7 @@ import Home from './pages/Home'
 const Footer = lazy(() => import('./components/Footer'))
 const SupportWidget = lazy(() => import('./components/SupportWidget'))
 const CampusTicker = lazy(() => import('./components/CampusTicker'))
+const CookieBanner = lazy(() => import('./components/CookieBanner'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse'))
 
@@ -23,6 +24,7 @@ function App() {
                 <Footer />
                 <SupportWidget />
                 <CampusTicker />
+                <CookieBanner />
               </Suspense>
             </>
           }
