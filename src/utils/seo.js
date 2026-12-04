@@ -26,7 +26,7 @@ export function usePageSEO({ title, description, path = '/' }) {
       upsertMeta('name', 'twitter:description', description)
     }
 
-    const base = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '')
+    const base = (import.meta.env.VITE_SITE_URL || 'https://tapasyaai.in').replace(/\/$/, '')
     const canonicalUrl = `${base}${path}`
     let link = document.head.querySelector('link[rel="canonical"]')
     if (!link) {
